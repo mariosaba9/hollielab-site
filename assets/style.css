@@ -149,7 +149,7 @@ footer .fr a:hover,.fdc:hover{color:var(--lime)}
 .gift{padding:28px 20px}.gift-top{flex-direction:column;gap:16px}.gift-ic{width:72px;height:72px;border-radius:20px}.gift-ic svg{width:44px;height:44px}
 .steps{grid-template-columns:1fr;gap:14px}.steps li:not(:last-child):after{top:auto;bottom:-15px;right:auto;left:43px;width:2px;height:16px;background:linear-gradient(var(--lime),var(--cy))}
 .gift-bot{grid-template-columns:1fr}.gift-bot .btn{width:100%}}section[id]{scroll-margin-top:64px}
-/* titolo PUCA LABS: «ola da stadio» (build.py: ola_title) */
+/* titolo HOLLIE LAB: «ola da stadio» (build.py: ola_title) */
 .ola{white-space:nowrap}.ola .w{display:inline-block}
 .ola .ch{display:inline-block;transform-origin:50% 100%;animation:ola 4.8s cubic-bezier(.3,.7,.3,1) infinite;animation-delay:calc(var(--i)*.11s + .6s);will-change:transform,filter}
 .ola .ch.g{background:linear-gradient(100deg,var(--lime),var(--cy) 50%,var(--pink));background-size:400% 100%;background-position:calc(var(--k)*33.33%) 0;-webkit-background-clip:text;background-clip:text;color:transparent}
