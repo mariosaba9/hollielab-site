@@ -103,3 +103,18 @@ sp.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){es[0].isIntersecting?resume():pause()},{threshold:.2}).observe(sp);
 else sched();
 })();
+/* sezioni a tema: un tema alla volta; l'indirizzo #t-<tema> ricorda la scelta (anche tornando da una scheda) */
+(function(){
+document.querySelectorAll('.themes').forEach(function(box){
+  var tabs=[].slice.call(box.querySelectorAll('.ttab')),pans=[].slice.call(box.querySelectorAll('.tpanel'));
+  function show(id){tabs.forEach(function(b){var on=b.getAttribute('data-t')===id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+    pans.forEach(function(p){p.classList.toggle('on',p.getAttribute('data-p')===id)})}
+  function fromHash(){var id=location.hash.indexOf('#t-')===0?location.hash.slice(3):'';
+    if(!pans.some(function(p){return p.getAttribute('data-p')===id}))return false;
+    show(id);setTimeout(function(){(box.closest('section')||box).scrollIntoView()},60);return true}
+  box.classList.add('tabbed');
+  tabs.forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-t');show(id);history.replaceState(null,'','#t-'+id)})});
+  if(!fromHash())show(tabs[0].getAttribute('data-t'));
+  addEventListener('hashchange',fromHash);
+});
+})();
