@@ -175,3 +175,5 @@ footer .fr a:hover,.fdc:hover{color:var(--lime)}
 .stab.rare:not(.on){display:none}
 .card.shop .cb{padding-left:0}
 .card.shop .badge{white-space:nowrap}
+/* schermate orizzontali (Roulette Lab) */
+.reel.wide.land img{aspect-ratio:16/9;width:min(720px,86vw);height:auto}
