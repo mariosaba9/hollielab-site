@@ -118,3 +118,9 @@ document.querySelectorAll('.themes').forEach(function(box){
   addEventListener('hashchange',fromHash);
 });
 })();
+/* freccia indietro: se si viene da una pagina del sito, torna li'; altrimenti segue il link */
+(function(){
+var b=document.getElementById('goback');if(!b)return;
+b.addEventListener('click',function(e){var r=document.referrer;
+  if(r&&history.length>1&&r.indexOf(location.origin+'/')===0){e.preventDefault();history.back()}});
+})();

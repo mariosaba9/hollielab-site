@@ -200,3 +200,9 @@ footer .fr a:hover,.fdc:hover{color:var(--lime)}
 .stab{flex:none;padding:6px}.stab span{display:none}.stab.on{padding:6px 16px 6px 7px}.stab.on span{display:inline}
 @media (max-width:820px){.duo{grid-template-columns:1fr}.ttabs{gap:8px}.ttab{padding:9px 13px;font-size:14px}}
 @media (max-width:820px){.tpanel .card .sh{display:none}.tpanel .card{padding:16px;gap:14px}.tpanel .card h3{font-size:19px}.tpanel .card .ic img{width:76px;height:76px;border-radius:18px}.tpanel .grid{gap:14px}}
+
+/* freccia indietro (build.py: back_arrow) */
+.nav-l{display:flex;align-items:center;gap:12px}
+.goback{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);transition:.2s}
+.goback:hover{color:#0b0b10;background:var(--lime);border-color:var(--lime);box-shadow:0 0 24px rgba(200,255,0,.45)}
+@media (max-width:820px){.tpanel .card.shop .sh{display:block}}
