@@ -3,15 +3,21 @@ var doc=document.documentElement,reduce=matchMedia('(prefers-reduced-motion:redu
 /* lingua */
 /* Ogni lingua ha il suo indirizzo: inglese agli indirizzi di sempre, italiano sotto /it/.
    Il pulsante in alto e' un link alla stessa pagina nell'altra lingua; qui si ricorda solo la scelta.
-   Unico passaggio automatico: chi ha il browser in italiano e non ha mai scelto l'inglese, dalla pagina
-   inglese va a quella italiana. Mai il contrario, cosi' i motori di ricerca leggono ogni pagina dov'e'. */
+   Nessun passaggio automatico (utente 15/12/2026): chi ha il browser in italiano e sta su una pagina inglese
+   vede in cima un avviso «Disponibile in italiano» con il link; se lo chiude o sceglie English non torna. */
 var lb=document.getElementById('lang'),pick=null;
+function setPick(v){try{localStorage.setItem('pl_pick',v)}catch(e){}}
 try{pick=localStorage.getItem('pl_pick')}catch(e){}
 if(lb){
-  lb.addEventListener('click',function(){try{localStorage.setItem('pl_pick',lb.getAttribute('data-to'))}catch(e){}});
-  if(doc.lang==='en'&&pick!=='en'&&(navigator.language||'').slice(0,2).toLowerCase()==='it'&&
-     !/bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(navigator.userAgent)){
-    location.replace(lb.href+location.search+location.hash);return;
+  lb.addEventListener('click',function(){setPick(lb.getAttribute('data-to'))});
+  if(doc.lang==='en'&&pick!=='en'&&(navigator.language||'').slice(0,2).toLowerCase()==='it'){
+    var bar=document.createElement('div'),go=document.createElement('a'),no=document.createElement('button');
+    bar.className='langbar';bar.lang='it';bar.appendChild(document.createTextNode('Questa pagina è disponibile in italiano.'));
+    go.href=lb.href+location.search+location.hash;go.textContent='Vai alla versione italiana →';
+    go.addEventListener('click',function(){setPick('it')});
+    no.type='button';no.textContent='×';no.setAttribute('aria-label','Chiudi');
+    no.addEventListener('click',function(){setPick('en');bar.remove()});
+    bar.appendChild(go);bar.appendChild(no);document.body.insertBefore(bar,document.body.firstChild);
   }
 }
 
