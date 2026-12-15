@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hollie Lab: giochi per Android</title>
+<meta name="description" content="Hollie Lab è un piccolo studio indipendente: giochi per Android, template e kit per Godot 4, plugin per WooCommerce.">
+<meta name="theme-color" content="#0b0b10">
+<meta property="og:title" content="Hollie Lab: giochi per Android"><meta property="og:description" content="Hollie Lab è un piccolo studio indipendente: giochi per Android, template e kit per Godot 4, plugin per WooCommerce.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://unico-game.com/it/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://unico-game.com/img/og/hollie-lab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://unico-game.com/it/">
+<link rel="alternate" hreflang="en" href="https://unico-game.com/">
+<link rel="alternate" hreflang="it" href="https://unico-game.com/it/">
+<link rel="alternate" hreflang="x-default" href="https://unico-game.com/">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="google-site-verification" content="kbI5cQAxLVq2HUyc3axtxrahsu_jSOw3ExT-dSd0t74">
+</head><body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header class="nav"><div class="nav-l"><a class="logo" href="./" aria-label="Hollie Lab"><img src="../img/hollielab_logo.webp" width="42" height="42" alt="" style="display:block;border-radius:12px"></a></div>
+<nav><a href="#giochi">Giochi</a><a href="strumenti/">Strumenti</a><a href="gift/">Regalo Premium</a><a href="#valori">Come lavoriamo</a><a href="#contatti">Contatti</a>
+<a class="dc-nav" href="https://discord.gg/BsyJnebWuq" rel="noopener" target="_blank" aria-label="Discord"><svg class="dci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5.2l-4.3 3.4A.9.9 0 0 1 8 20.7V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm4 5.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg><span>Discord</span></a>
+<a class="lang" id="lang" href="../" hreflang="en" lang="en" data-to="en">English</a></nav></header>
+
+<main>
+<section class="hero"><div class="rail" aria-hidden="true"><div class="rail-t" style="--n:22"><a class="ri" href="splishmix/" style="--c:#ff9a2e" title="Splishmix" tabindex="-1"><img src="../img/icon_splishmix.webp" alt="" width="64" height="64"></a><a class="ri" href="pitchwood/" style="--c:#3fbf6a" title="Pitchwood: Tents &amp; Trees" tabindex="-1"><img src="../img/icon_pitchwood.webp" alt="" width="64" height="64"></a><a class="ri" href="lilystone/" style="--c:#35c9e0" title="Lilystone: Binary Puzzle" tabindex="-1"><img src="../img/icon_lilystone.webp" alt="" width="64" height="64"></a><a class="ri" href="cellmate-crew/" style="--c:#ff2d55" title="Crowd Runner: Cellmate Crew" tabindex="-1"><img src="../img/icon_cellmate.webp" alt="" width="64" height="64"></a><a class="ri" href="voltjoin/" style="--c:#8f6bff" title="Volt Join: Wire Puzzle" tabindex="-1"><img src="../img/icon_voltjoin.webp" alt="" width="64" height="64"></a><a class="ri" href="polamove/" style="--c:#ffb02e" title="PolaMOVE: Magnetic Match 3" tabindex="-1"><img src="../img/icon_polamove.webp" alt="" width="64" height="64"></a><a class="ri" href="goalfive/" style="--c:#ffcf33" title="GoalFIVE: Flick Soccer" tabindex="-1"><img src="../img/icon_goalfive.webp" alt="" width="64" height="64"></a><a class="ri" href="corte-nobile/" style="--c:#d9a441" title="Corte Nobile: Briscola" tabindex="-1"><img src="../img/icon_cortenobile.webp" alt="" width="64" height="64"></a><a class="ri" href="brick-brack/" style="--c:#ff8a2a" title="Brick-Brack: Brick Breaker" tabindex="-1"><img src="../img/icon_brick-brack.webp" alt="" width="64" height="64"></a><a class="ri" href="helix-prism/" style="--c:#b46bff" title="Helix-Prism: Color Smash" tabindex="-1"><img src="../img/icon_helix-prism.webp" alt="" width="64" height="64"></a><a class="ri" href="petal-atlas/" style="--c:#c0605e" title="Nonogram: Petal Atlas" tabindex="-1"><img src="../img/icon_petal-atlas.webp" alt="" width="64" height="64"></a><a class="ri" href="fold-and-flow/" style="--c:#5f7f6a" title="Arrow Puzzle: Fold &amp; Flow" tabindex="-1"><img src="../img/icon_fold-and-flow.webp" alt="" width="64" height="64"></a><a class="ri" href="sugar-reunion/" style="--c:#c0567a" title="Sliding Puzzle: Sugar Reunion" tabindex="-1"><img src="../img/icon_sugar-reunion.webp" alt="" width="64" height="64"></a><a class="ri" href="train-dots/" style="--c:#3f7a3a" title="Slitherlink: Train Dots" tabindex="-1"><img src="../img/icon_train-dots.webp" alt="" width="64" height="64"></a><a class="ri" href="shy-ink/" style="--c:#ff8a3d" title="Satisfying Puzzle: Shy Ink" tabindex="-1"><img src="../img/icon_shy-ink.webp" alt="" width="64" height="64"></a><a class="ri" href="wool-sort/" style="--c:#e4604e" title="Wool Sort: Knit Puzzle" tabindex="-1"><img src="../img/icon_wool-sort.webp" alt="" width="64" height="64"></a><a class="ri" href="cold-case/" style="--c:#c8902e" title="Cold Case: Who Is Lying?" tabindex="-1"><img src="../img/icon_cold-case.webp" alt="" width="64" height="64"></a><a class="ri" href="penny-paws/" style="--c:#d89a2b" title="Coin Sort: Penny Paws" tabindex="-1"><img src="../img/icon_penny-paws.webp" alt="" width="64" height="64"></a><a class="ri" href="lanternkin/" style="--c:#f0a030" title="Dungeon Crawler: Lanternkin" tabindex="-1"><img src="../img/icon_lanternkin.webp" alt="" width="64" height="64"></a><a class="ri" href="fruit-pachinko/" style="--c:#ff4f9a" title="Fruit Machine Slots: Pachinko" tabindex="-1"><img src="../img/icon_fruitpachinko.webp" alt="" width="64" height="64"></a><a class="ri" href="roulette-lab/" style="--c:#1f8a5b" title="Roulette Lab: European Casino" tabindex="-1"><img src="../img/icon_roulette-lab.webp" alt="" width="64" height="64"></a><a class="ri" href="unico/" style="--c:#c8ff00" title="UNICO" tabindex="-1"><img src="../img/unico_icon.png" alt="" width="64" height="64"></a><a class="ri" href="splishmix/" style="--c:#ff9a2e" title="Splishmix" tabindex="-1"><img src="../img/icon_splishmix.webp" alt="" width="64" height="64"></a><a class="ri" href="pitchwood/" style="--c:#3fbf6a" title="Pitchwood: Tents &amp; Trees" tabindex="-1"><img src="../img/icon_pitchwood.webp" alt="" width="64" height="64"></a><a class="ri" href="lilystone/" style="--c:#35c9e0" title="Lilystone: Binary Puzzle" tabindex="-1"><img src="../img/icon_lilystone.webp" alt="" width="64" height="64"></a><a class="ri" href="cellmate-crew/" style="--c:#ff2d55" title="Crowd Runner: Cellmate Crew" tabindex="-1"><img src="../img/icon_cellmate.webp" alt="" width="64" height="64"></a><a class="ri" href="voltjoin/" style="--c:#8f6bff" title="Volt Join: Wire Puzzle" tabindex="-1"><img src="../img/icon_voltjoin.webp" alt="" width="64" height="64"></a><a class="ri" href="polamove/" style="--c:#ffb02e" title="PolaMOVE: Magnetic Match 3" tabindex="-1"><img src="../img/icon_polamove.webp" alt="" width="64" height="64"></a><a class="ri" href="goalfive/" style="--c:#ffcf33" title="GoalFIVE: Flick Soccer" tabindex="-1"><img src="../img/icon_goalfive.webp" alt="" width="64" height="64"></a><a class="ri" href="corte-nobile/" style="--c:#d9a441" title="Corte Nobile: Briscola" tabindex="-1"><img src="../img/icon_cortenobile.webp" alt="" width="64" height="64"></a><a class="ri" href="brick-brack/" style="--c:#ff8a2a" title="Brick-Brack: Brick Breaker" tabindex="-1"><img src="../img/icon_brick-brack.webp" alt="" width="64" height="64"></a><a class="ri" href="helix-prism/" style="--c:#b46bff" title="Helix-Prism: Color Smash" tabindex="-1"><img src="../img/icon_helix-prism.webp" alt="" width="64" height="64"></a><a class="ri" href="petal-atlas/" style="--c:#c0605e" title="Nonogram: Petal Atlas" tabindex="-1"><img src="../img/icon_petal-atlas.webp" alt="" width="64" height="64"></a><a class="ri" href="fold-and-flow/" style="--c:#5f7f6a" title="Arrow Puzzle: Fold &amp; Flow" tabindex="-1"><img src="../img/icon_fold-and-flow.webp" alt="" width="64" height="64"></a><a class="ri" href="sugar-reunion/" style="--c:#c0567a" title="Sliding Puzzle: Sugar Reunion" tabindex="-1"><img src="../img/icon_sugar-reunion.webp" alt="" width="64" height="64"></a><a class="ri" href="train-dots/" style="--c:#3f7a3a" title="Slitherlink: Train Dots" tabindex="-1"><img src="../img/icon_train-dots.webp" alt="" width="64" height="64"></a><a class="ri" href="shy-ink/" style="--c:#ff8a3d" title="Satisfying Puzzle: Shy Ink" tabindex="-1"><img src="../img/icon_shy-ink.webp" alt="" width="64" height="64"></a><a class="ri" href="wool-sort/" style="--c:#e4604e" title="Wool Sort: Knit Puzzle" tabindex="-1"><img src="../img/icon_wool-sort.webp" alt="" width="64" height="64"></a><a class="ri" href="cold-case/" style="--c:#c8902e" title="Cold Case: Who Is Lying?" tabindex="-1"><img src="../img/icon_cold-case.webp" alt="" width="64" height="64"></a><a class="ri" href="penny-paws/" style="--c:#d89a2b" title="Coin Sort: Penny Paws" tabindex="-1"><img src="../img/icon_penny-paws.webp" alt="" width="64" height="64"></a><a class="ri" href="lanternkin/" style="--c:#f0a030" title="Dungeon Crawler: Lanternkin" tabindex="-1"><img src="../img/icon_lanternkin.webp" alt="" width="64" height="64"></a><a class="ri" href="fruit-pachinko/" style="--c:#ff4f9a" title="Fruit Machine Slots: Pachinko" tabindex="-1"><img src="../img/icon_fruitpachinko.webp" alt="" width="64" height="64"></a><a class="ri" href="roulette-lab/" style="--c:#1f8a5b" title="Roulette Lab: European Casino" tabindex="-1"><img src="../img/icon_roulette-lab.webp" alt="" width="64" height="64"></a><a class="ri" href="unico/" style="--c:#c8ff00" title="UNICO" tabindex="-1"><img src="../img/unico_icon.png" alt="" width="64" height="64"></a></div></div><div class="wrap">
+<p class="eyebrow">Studio indipendente · Giochi per Android</p>
+<h1 class="ola" aria-label="HOLLIE LAB"><span class="w" aria-hidden="true"><span class="ch g" style="--i:0;--k:0">H</span><span class="ch g" style="--i:1;--k:1">O</span><span class="ch g" style="--i:2;--k:2">L</span><span class="ch g" style="--i:3;--k:3">L</span><span class="ch g" style="--i:4;--k:4">I</span><span class="ch g" style="--i:5;--k:5">E</span></span> <span class="w" aria-hidden="true"><span class="ch" style="--i:7;--k:0">L</span><span class="ch" style="--i:8;--k:1">A</span><span class="ch" style="--i:9;--k:2">B</span></span></h1>
+<p class="lead">Giochi pensati per restare in testa. Semplici da iniziare, difficili da lasciare.</p>
+<div class="cta"><a class="btn primary" href="#giochi">Scopri i giochi</a>
+<a class="btn" href="https://discord.gg/SBD7D7KmXK" target="_blank" rel="noopener">Spazio sviluppatori indie</a></div>
+<ul class="stats"><li><b data-count="22">22</b><span>giochi</span></li>
+<li><b data-count="15">15</b><span>già su Google Play</span></li></ul>
+</div>
+<a class="scroll" href="#giochi" aria-label="Scroll"><svg viewBox="0 0 48 64" width="44" height="58" aria-hidden="true"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8ff00"/><stop offset="1" stop-color="#35e0ff"/></linearGradient></defs><path d="M10 12l14 14 14-14" fill="none" stroke="url(#ag)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/><path d="M10 32l14 14 14-14" fill="none" stroke="url(#ag)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></section>
+
+<section class="spot" id="vetrina"><div class="wrap">
+<div class="stabs" role="tablist"><button type="button" class="stab on" data-i="0" style="--c:#ff9a2e" aria-label="Splishmix"><img src="../img/icon_splishmix.webp" alt="" width="34" height="34"><span>Splishmix</span></button><button type="button" class="stab" data-i="1" style="--c:#3fbf6a" aria-label="Pitchwood: Tents &amp; Trees"><img src="../img/icon_pitchwood.webp" alt="" width="34" height="34"><span>Pitchwood: Tents &amp; Trees</span></button><button type="button" class="stab" data-i="2" style="--c:#35c9e0" aria-label="Lilystone: Binary Puzzle"><img src="../img/icon_lilystone.webp" alt="" width="34" height="34"><span>Lilystone: Binary Puzzle</span></button><button type="button" class="stab" data-i="3" style="--c:#ff2d55" aria-label="Crowd Runner: Cellmate Crew"><img src="../img/icon_cellmate.webp" alt="" width="34" height="34"><span>Crowd Runner: Cellmate Crew</span></button><button type="button" class="stab" data-i="4" style="--c:#8f6bff" aria-label="Volt Join: Wire Puzzle"><img src="../img/icon_voltjoin.webp" alt="" width="34" height="34"><span>Volt Join: Wire Puzzle</span></button><button type="button" class="stab" data-i="5" style="--c:#ffb02e" aria-label="PolaMOVE: Magnetic Match 3"><img src="../img/icon_polamove.webp" alt="" width="34" height="34"><span>PolaMOVE: Magnetic Match 3</span></button><button type="button" class="stab" data-i="6" style="--c:#ffcf33" aria-label="GoalFIVE: Flick Soccer"><img src="../img/icon_goalfive.webp" alt="" width="34" height="34"><span>GoalFIVE: Flick Soccer</span></button><button type="button" class="stab" data-i="7" style="--c:#d9a441" aria-label="Corte Nobile: Briscola"><img src="../img/icon_cortenobile.webp" alt="" width="34" height="34"><span>Corte Nobile: Briscola</span></button><button type="button" class="stab" data-i="8" style="--c:#ff8a2a" aria-label="Brick-Brack: Brick Breaker"><img src="../img/icon_brick-brack.webp" alt="" width="34" height="34"><span>Brick-Brack: Brick Breaker</span></button><button type="button" class="stab" data-i="9" style="--c:#b46bff" aria-label="Helix-Prism: Color Smash"><img src="../img/icon_helix-prism.webp" alt="" width="34" height="34"><span>Helix-Prism: Color Smash</span></button><button type="button" class="stab" data-i="10" style="--c:#c0605e" aria-label="Nonogram: Petal Atlas"><img src="../img/icon_petal-atlas.webp" alt="" width="34" height="34"><span>Nonogram: Petal Atlas</span></button><button type="button" class="stab" data-i="11" style="--c:#5f7f6a" aria-label="Arrow Puzzle: Fold &amp; Flow"><img src="../img/icon_fold-and-flow.webp" alt="" width="34" height="34"><span>Arrow Puzzle: Fold &amp; Flow</span></button><button type="button" class="stab" data-i="12" style="--c:#c0567a" aria-label="Sliding Puzzle: Sugar Reunion"><img src="../img/icon_sugar-reunion.webp" alt="" width="34" height="34"><span>Sliding Puzzle: Sugar Reunion</span></button><button type="button" class="stab" data-i="13" style="--c:#3f7a3a" aria-label="Slitherlink: Train Dots"><img src="../img/icon_train-dots.webp" alt="" width="34" height="34"><span>Slitherlink: Train Dots</span></button><button type="button" class="stab rare" data-i="14" style="--c:#c8ff00" aria-label="UNICO"><img src="../img/unico_icon.png" alt="" width="34" height="34"><span>UNICO</span></button></div>
+<div class="slides"><div class="slide on" style="--c:#ff9a2e" aria-hidden="false">
+<div class="stxt"><span class="badge live">Già su Google Play</span>
+<h2>Splishmix</h2><p class="tg big">Mescola, goccia dopo goccia.</p>
+<p>Un puzzle di fluidi e colori con le simpatiche Drop-Pals.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.pucalabs.splishmix&utm_source=hollielab_site&utm_medium=web" rel="noopener">Scarica gratis</a><a class="btn" href="splishmix/">Scopri di più</a></div></div>
+<div class="fan" aria-label="Splishmix screenshots"><img class="l" src="../img/shots/splishmix_it_1.webp" alt="Splishmix" loading="lazy"><img class="c" src="../img/shots/splishmix_it_2.webp" alt="Splishmix" loading="lazy"><img class="r" src="../img/shots/splishmix_it_3.webp" alt="Splishmix" loading="lazy"></div></div><div class="slide" style="--c:#3fbf6a" aria-hidden="true">
+<div class="stxt"><span class="badge live">Già su Google Play</span>
+<h2>Pitchwood: Tents &amp; Trees</h2><p class="tg big">Una tenda per ogni albero.</p>
+<p>Il classico puzzle delle tende e degli alberi, per far rinascere un luogo naturale.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.pucalabs.pitchwood&utm_source=hollielab_site&utm_medium=web" rel="noopener">Scarica gratis</a><a class="btn" href="pitchwood/">Scopri di più</a></div></div>
+<div class="fan" aria-label="Pitchwood: Tents &amp; Trees screenshots"><img class="l" src="../img/shots/pitchwood_it_1.webp" alt="Pitchwood: Tents &amp; Trees" loading="lazy"><img class="c" src="../img/shots/pitchwood_it_2.webp" alt="Pitchwood: Tents &amp; Trees" loading="lazy"><img class="r" src="../img/shots/pitchwood_it_3.webp" alt="Pitchwood: Tents &amp; Trees" loading="lazy"></div></div><div class="slide" style="--c:#35c9e0" aria-hidden="true">
+<div class="stxt"><span class="badge live">Già su Google Play</span>
+<h2>Lilystone: Binary Puzzle</h2><p class="tg big">Sassi e ninfee sul lago.</p>
+<p>Un puzzle binario rilassante: riempi la griglia con sassi e ninfee.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.pucalabs.lilystone&utm_source=hollielab_site&utm_medium=web" rel="noopener">Scarica gratis</a><a class="btn" href="lilystone/">Scopri di più</a></div></div>
+<div class="fan" aria-label="Lilystone: Binary Puzzle screenshots"><img class="l" src="../img/shots/lilystone_it_1.webp" alt="Lilystone: Binary Puzzle" loading="lazy"><img class="c" src="../img/shots/lilystone_it_2.webp" alt="Lilystone: Binary Puzzle" loading="lazy"><img class="r" src="../img/shots/lilystone_it_3.webp" alt="Lilystone: Binary Puzzle" loading="lazy"></div></div><div class="slide" style="--c:#ff2d55" aria-hidden="true">
+<div class="stxt"><span class="badge live">Già su Google Play</span>
+<h2>Crowd Runner: Cellmate Crew</h2><p class="tg big">Un uomo innocente. Una banda di compagni di cella.</p>
+<p>Guida Tank, un carcerato innocente in canotta, e fai crescere la tua banda di compagni di cella.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.pucalabs.cellmatecrew&utm_source=hollielab_site&utm_medium=web" rel="noopener">Scarica gratis</a><a class="btn" href="cellmate-crew/">Scopri di più</a></div></div>
+<div class="fan" aria-label="Crowd Runner: Cellmate Crew screenshots"><img class="l" src="../img/shots/cellmate-crew_it_1.webp" alt="Crowd Runner: Cellmate Crew" loading="lazy"><img class="c" src="../img/shots/cellmate-crew_it_2.webp" alt="Crowd Runner: Cellmate Crew" loading="lazy"><img class="r" src="../img/shots/cellmate-crew_it_3.webp" alt="Crowd Runner: Cellmate Crew" loading="lazy"></div></div><div class="slide" style="--c:#8f6bff" aria-hidden="true">
+<div class="stxt"><span class="badge live">Già su Google Play</span>
+<h2>Volt Join: Wire Puzzle</h2><p class="tg big">Collega i fili. Accendi il robot.</p>
+<p>Trascina e ruota i pezzi per collegare i fili e far arrivare la corrente al robot.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.pucalabs.voltjoin&utm_source=hollielab_site&utm_medium=web" rel="noopener">Scarica gratis</a><a class="btn" href="voltjoin/">Scopri di più</a></div></div>
+<div class="fan" aria-label="Volt Join: Wire Puzzle screenshots"><img class="l" src="../img/shots/voltjoin_it_1.webp" alt="Volt Join: Wire Puzzle" loading="lazy"><img class="c" src="../img/shots/voltjoin_it_2.webp" alt="Volt Join: Wire Puzzle" loading="lazy"><img class="r" src="../img/shots/voltjoin_it_3.webp" alt="Volt Join: Wire Puzzle" loading="lazy"></div></div><div class="slide" style="--c:#ffb02e" aria-hidden="true">
+<div class="stxt"><span class="badge live">Già su Google Play</span>
+<h2>PolaMOVE: Magnetic Match 3</h2><p class="tg big">Il match-3 che attira e respinge.</p>
+<p>Scambia due blocchi: l&#x27;impulso magnetico attira o respinge i vicini e innesca le catene.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.pucalabs.polamove&utm_source=hollielab_site&utm_medium=web" rel="noopener">Scarica gratis</a><a class="btn" href="polamove/">Scopri di più</a></div></div>
+<div class="fan" aria-label="PolaMOVE: Magnetic Match 3 screenshots"><img class="l" src="../img/shots/polamove_it_1.webp" alt="PolaMOVE: Magnetic Match 3" loading="lazy"><img class="c" src="../img/shots/polamove_it_2.webp" alt="PolaMOVE: Magnetic Match 3" loading="lazy"><img class="r" src="../img/shots/polamove_it_3.webp" alt="PolaMOVE: Magnetic Match 3" loading="lazy"></div></div><div class="slide" style="--c:#ffcf33" aria-hidden="true">
+<div class="stxt"><span class="badge live">Già su Google Play</span>
+<h2>GoalFIVE: Flick Soccer</h2><p class="tg big">Calcio da tavolo, a turni.</p>
+<p>Sei pedine sempre in gioco, la tua squadra, i tuoi calciatori. Contro l&#x27;IA o contro un amico.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.pucalabs.goalfive&utm_source=hollielab_site&utm_medium=web" rel="noopener">Scarica gratis</a><a class="btn" href="goalfive/">Scopri di più</a></div></div>
+<div class="fan" aria-label="GoalFIVE: Flick Soccer screenshots"><img class="l" src="../img/shots/goalfive_it_1.webp" alt="GoalFIVE: Flick Soccer" loading="lazy"><img class="c" src="../img/shots/goalfive_it_2.webp" alt="GoalFIVE: Flick Soccer" loading="lazy"><img class="r" src="../img/shots/goalfive_it_3.webp" alt="GoalFIVE: Flick Soccer" loading="lazy"></div></div><div class="slide" style="--c:#d9a441" aria-hidden="true">
+<div class="stxt"><span class="badge live">Già su Google Play</span>
+<h2>Corte Nobile: Briscola</h2><p class="tg big">Briscola e Brisca, alla corte dei nobili.</p>
+<p>La Briscola e la Brisca con le carte tradizionali, contro l&#x27;IA a tre livelli. Si gioca offline.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.pucalabs.cortenobile&utm_source=hollielab_site&utm_medium=web" rel="noopener">Scarica gratis</a><a class="btn" href="corte-nobile/">Scopri di più</a></div></div>
+<div class="fan" aria-label="Corte Nobile: Briscola screenshots"><img class="l" src="../img/shots/corte-nobile_it_1.webp" alt="Corte Nobile: Briscola" loading="lazy"><img class="c" src="../img/shots/corte-nobile_it_2.webp" alt="Corte Nobile: Briscola" loading="lazy"><img class="r" src="../img/shots/corte-nobile_it_3.webp" alt="Corte Nobile: Briscola" loading="lazy"></div></div><div class="slide" style="--c:#ff8a2a" aria-hidden="true">
+<div class="stxt"><span class="badge live">Già su Google Play</span>
+<h2>Brick-Brack: Brick Breaker</h2><p class="tg big">Rompi il vetro di Murano.</p>
+<p>Mira, rimbalza e rompi i mattoni di vetro nella vetreria di Murano. 200 livelli.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.pucalabs.brickbrack&utm_source=hollielab_site&utm_medium=web" rel="noopener">Scarica gratis</a><a class="btn" href="brick-brack/">Scopri di più</a></div></div>
+<div class="fan" aria-label="Brick-Brack: Brick Breaker screenshots"><img class="l" src="../img/shots/brick-brack_it_1.webp" alt="Brick-Brack: Brick Breaker" loading="lazy"><img class="c" src="../img/shots/brick-brack_it_2.webp" alt="Brick-Brack: Brick Breaker" loading="lazy"><img class="r" src="../img/shots/brick-brack_it_3.webp" alt="Brick-Brack: Brick Breaker" loading="lazy"></div></div><div class="slide" style="--c:#b46bff" aria-hidden="true">
+<div class="stxt"><span class="badge live">Già su Google Play</span>
+<h2>Helix-Prism: Color Smash</h2><p class="tg big">Ruota la torre, abbina il colore, rompi gli anelli.</p>
+<p>Una pallina di vetro rimbalza giù da una torre altissima e tu decidi dove atterra. 150 livelli, anche offline.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.pucalabs.helixprism&utm_source=hollielab_site&utm_medium=web" rel="noopener">Scarica gratis</a><a class="btn" href="helix-prism/">Scopri di più</a></div></div>
+<div class="fan" aria-label="Helix-Prism: Color Smash screenshots"><img class="l" src="../img/shots/helix-prism_it_1.webp" alt="Helix-Prism: Color Smash" loading="lazy"><img class="c" src="../img/shots/helix-prism_it_2.webp" alt="Helix-Prism: Color Smash" loading="lazy"><img class="r" src="../img/shots/helix-prism_it_3.webp" alt="Helix-Prism: Color Smash" loading="lazy"></div></div><div class="slide" style="--c:#c0605e" aria-hidden="true">
+<div class="stxt"><span class="badge live">Già su Google Play</span>
+<h2>Nonogram: Petal Atlas</h2><p class="tg big">Risolvi i numeri, fai sbocciare un fiore.</p>
+<p>Un nonogram rilassante: colora le caselle seguendo i numeri e scopri 180 fiori da raccogliere nel tuo atlante botanico.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.pucalabs.petalatlas&utm_source=hollielab_site&utm_medium=web" rel="noopener">Scarica gratis</a><a class="btn" href="petal-atlas/">Scopri di più</a></div></div>
+<div class="fan" aria-label="Nonogram: Petal Atlas screenshots"><img class="l" src="../img/shots/petal-atlas_it_1.webp" alt="Nonogram: Petal Atlas" loading="lazy"><img class="c" src="../img/shots/petal-atlas_it_2.webp" alt="Nonogram: Petal Atlas" loading="lazy"><img class="r" src="../img/shots/petal-atlas_it_3.webp" alt="Nonogram: Petal Atlas" loading="lazy"></div></div><div class="slide" style="--c:#5f7f6a" aria-hidden="true">
+<div class="stxt"><span class="badge live">Già su Google Play</span>
+<h2>Arrow Puzzle: Fold &amp; Flow</h2><p class="tg big">Libera le frecce, apri il foglio.</p>
+<p>Un arrow puzzle rilassante su carta: tocca le frecce per farle scivolare fuori dal foglio e apri i lembi piegati dell&#x27;origami.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.pucalabs.foldflow&utm_source=hollielab_site&utm_medium=web" rel="noopener">Scarica gratis</a><a class="btn" href="fold-and-flow/">Scopri di più</a></div></div>
+<div class="fan" aria-label="Arrow Puzzle: Fold &amp; Flow screenshots"><img class="l" src="../img/shots/fold-and-flow_it_1.webp" alt="Arrow Puzzle: Fold &amp; Flow" loading="lazy"><img class="c" src="../img/shots/fold-and-flow_it_2.webp" alt="Arrow Puzzle: Fold &amp; Flow" loading="lazy"><img class="r" src="../img/shots/fold-and-flow_it_3.webp" alt="Arrow Puzzle: Fold &amp; Flow" loading="lazy"></div></div><div class="slide" style="--c:#c0567a" aria-hidden="true">
+<div class="stxt"><span class="badge live">Già su Google Play</span>
+<h2>Sliding Puzzle: Sugar Reunion</h2><p class="tg big">Fai scorrere le tessere, riunisci i dolci.</p>
+<p>Uno sliding puzzle goloso: ogni tessera è metà di un dolce, falle scorrere finché tutte le metà si ritrovano.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.pucalabs.sugarreunion&utm_source=hollielab_site&utm_medium=web" rel="noopener">Scarica gratis</a><a class="btn" href="sugar-reunion/">Scopri di più</a></div></div>
+<div class="fan" aria-label="Sliding Puzzle: Sugar Reunion screenshots"><img class="l" src="../img/shots/sugar-reunion_it_1.webp" alt="Sliding Puzzle: Sugar Reunion" loading="lazy"><img class="c" src="../img/shots/sugar-reunion_it_2.webp" alt="Sliding Puzzle: Sugar Reunion" loading="lazy"><img class="r" src="../img/shots/sugar-reunion_it_3.webp" alt="Sliding Puzzle: Sugar Reunion" loading="lazy"></div></div><div class="slide" style="--c:#3f7a3a" aria-hidden="true">
+<div class="stxt"><span class="badge live">Già su Google Play</span>
+<h2>Slitherlink: Train Dots</h2><p class="tg big">Posa i binari, chiudi l&#x27;anello.</p>
+<p>Uno slitherlink su un plastico di legno: posa un unico binario chiuso tra i puntini e fai fare il giro al trenino.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.pucalabs.traindots&utm_source=hollielab_site&utm_medium=web" rel="noopener">Scarica gratis</a><a class="btn" href="train-dots/">Scopri di più</a></div></div>
+<div class="fan" aria-label="Slitherlink: Train Dots screenshots"><img class="l" src="../img/shots/train-dots_it_1.webp" alt="Slitherlink: Train Dots" loading="lazy"><img class="c" src="../img/shots/train-dots_it_2.webp" alt="Slitherlink: Train Dots" loading="lazy"><img class="r" src="../img/shots/train-dots_it_3.webp" alt="Slitherlink: Train Dots" loading="lazy"></div></div><div class="slide" data-rare="30" style="--c:#c8ff00" aria-hidden="true">
+<div class="stxt"><span class="badge live">Già su Google Play</span>
+<h2>UNICO</h2><p class="tg big">Sii unico.</p>
+<p>Scegli il numero più basso che nessun altro sceglie. Una sfida globale al giorno.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.emergent.unicoapp.thylqm&utm_source=hollielab_site&utm_medium=web" rel="noopener">Scarica gratis</a><a class="btn" href="unico/">Scopri di più</a></div></div>
+<div class="fan" aria-label="UNICO screenshots"><img class="l" src="../img/unico_it_1.webp" alt="UNICO" loading="lazy"><img class="c" src="../img/unico_it_2.webp" alt="UNICO" loading="lazy"><img class="r" src="../img/unico_it_3.webp" alt="UNICO" loading="lazy"></div></div></div>
+</div></section>
+
+<section id="giochi"><div class="wrap"><h2 class="sec">I nostri giochi</h2>
+<div class="themes"><div class="ttabs"><button type="button" class="ttab" data-t="logica" style="--c:#3fbf6a">Logica<b>7</b></button><button type="button" class="ttab" data-t="relax" style="--c:#35c9e0">Colori e relax<b>5</b></button><button type="button" class="ttab" data-t="azione" style="--c:#ff5a6e">Azione e mistero<b>5</b></button><button type="button" class="ttab" data-t="sfide" style="--c:#d9a441">Carte e sfide<b>3</b></button><button type="button" class="ttab" data-t="casino" style="--c:#b46bff">Casinò simulato 18+<b>2</b></button></div><div class="tpanel" id="t-logica" data-p="logica" style="--c:#3fbf6a"><h3 class="thead">Logica</h3><div class="grid"><a class="card reveal tilt" href="pitchwood/" style="--c:#3fbf6a">
+<div class="ic"><img src="../img/icon_pitchwood.webp" alt="Pitchwood: Tents &amp; Trees" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>Pitchwood: Tents &amp; Trees</h3><span class="badge live">Su Google Play</span>
+<p class="tg">Una tenda per ogni albero.</p><p class="sh">Il classico puzzle delle tende e degli alberi, per far rinascere un luogo naturale.</p>
+<span class="more">Scopri di più →</span></div></a><a class="card reveal tilt" href="lilystone/" style="--c:#35c9e0">
+<div class="ic"><img src="../img/icon_lilystone.webp" alt="Lilystone: Binary Puzzle" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>Lilystone: Binary Puzzle</h3><span class="badge live">Su Google Play</span>
+<p class="tg">Sassi e ninfee sul lago.</p><p class="sh">Un puzzle binario rilassante: riempi la griglia con sassi e ninfee.</p>
+<span class="more">Scopri di più →</span></div></a><a class="card reveal tilt" href="voltjoin/" style="--c:#8f6bff">
+<div class="ic"><img src="../img/icon_voltjoin.webp" alt="Volt Join: Wire Puzzle" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>Volt Join: Wire Puzzle</h3><span class="badge live">Su Google Play</span>
+<p class="tg">Collega i fili. Accendi il robot.</p><p class="sh">Trascina e ruota i pezzi per collegare i fili e far arrivare la corrente al robot.</p>
+<span class="more">Scopri di più →</span></div></a><a class="card reveal tilt" href="petal-atlas/" style="--c:#c0605e">
+<div class="ic"><img src="../img/icon_petal-atlas.webp" alt="Nonogram: Petal Atlas" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>Nonogram: Petal Atlas</h3><span class="badge live">Su Google Play</span>
+<p class="tg">Risolvi i numeri, fai sbocciare un fiore.</p><p class="sh">Un nonogram rilassante: colora le caselle seguendo i numeri e scopri 180 fiori da raccogliere nel tuo atlante botanico.</p>
+<span class="more">Scopri di più →</span></div></a><a class="card reveal tilt" href="fold-and-flow/" style="--c:#5f7f6a">
+<div class="ic"><img src="../img/icon_fold-and-flow.webp" alt="Arrow Puzzle: Fold &amp; Flow" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>Arrow Puzzle: Fold &amp; Flow</h3><span class="badge live">Su Google Play</span>
+<p class="tg">Libera le frecce, apri il foglio.</p><p class="sh">Un arrow puzzle rilassante su carta: tocca le frecce per farle scivolare fuori dal foglio e apri i lembi piegati dell&#x27;origami.</p>
+<span class="more">Scopri di più →</span></div></a><a class="card reveal tilt" href="sugar-reunion/" style="--c:#c0567a">
+<div class="ic"><img src="../img/icon_sugar-reunion.webp" alt="Sliding Puzzle: Sugar Reunion" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>Sliding Puzzle: Sugar Reunion</h3><span class="badge live">Su Google Play</span>
+<p class="tg">Fai scorrere le tessere, riunisci i dolci.</p><p class="sh">Uno sliding puzzle goloso: ogni tessera è metà di un dolce, falle scorrere finché tutte le metà si ritrovano.</p>
+<span class="more">Scopri di più →</span></div></a><a class="card reveal tilt" href="train-dots/" style="--c:#3f7a3a">
+<div class="ic"><img src="../img/icon_train-dots.webp" alt="Slitherlink: Train Dots" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>Slitherlink: Train Dots</h3><span class="badge live">Su Google Play</span>
+<p class="tg">Posa i binari, chiudi l&#x27;anello.</p><p class="sh">Uno slitherlink su un plastico di legno: posa un unico binario chiuso tra i puntini e fai fare il giro al trenino.</p>
+<span class="more">Scopri di più →</span></div></a></div></div><div class="tpanel" id="t-relax" data-p="relax" style="--c:#35c9e0"><h3 class="thead">Colori e relax</h3><div class="grid"><a class="card reveal tilt" href="splishmix/" style="--c:#ff9a2e">
+<div class="ic"><img src="../img/icon_splishmix.webp" alt="Splishmix" width="96" height="96" loading="lazy"><span class="evo" aria-label="Evolved">Evolved!</span></div>
+<div class="cb"><h3>Splishmix</h3><span class="badge live">Su Google Play</span>
+<p class="tg">Mescola, goccia dopo goccia.</p><p class="sh">Un puzzle di fluidi e colori con le simpatiche Drop-Pals.</p>
+<span class="more">Scopri di più →</span></div></a><a class="card reveal tilt" href="polamove/" style="--c:#ffb02e">
+<div class="ic"><img src="../img/icon_polamove.webp" alt="PolaMOVE: Magnetic Match 3" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>PolaMOVE: Magnetic Match 3</h3><span class="badge live">Su Google Play</span>
+<p class="tg">Il match-3 che attira e respinge.</p><p class="sh">Scambia due blocchi: l&#x27;impulso magnetico attira o respinge i vicini e innesca le catene.</p>
+<span class="more">Scopri di più →</span></div></a><a class="card reveal tilt is-soon" href="shy-ink/" style="--c:#ff8a3d">
+<div class="ic"><img src="../img/icon_shy-ink.webp" alt="Satisfying Puzzle: Shy Ink" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>Satisfying Puzzle: Shy Ink</h3><span class="badge soon">Coming Soon</span>
+<p class="tg">Stacca la pellicola, trova la sorpresa.</p><p class="sh">Un puzzle calmo e accogliente: stacca la pellicola da ogni immagine, pezzo dopo pezzo, e scopri la sorpresa nascosta.</p>
+<span class="more">Scopri di più →</span></div></a><a class="card reveal tilt is-soon" href="wool-sort/" style="--c:#e4604e">
+<div class="ic"><img src="../img/icon_wool-sort.webp" alt="Wool Sort: Knit Puzzle" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>Wool Sort: Knit Puzzle</h3><span class="badge soon">Coming Soon</span>
+<p class="tg">Segui lo schema, gomitolo dopo gomitolo.</p><p class="sh">Ordina i gomitoli colorati e lavora a maglia capi accoglienti, un puzzle alla volta.</p>
+<span class="more">Scopri di più →</span></div></a><a class="card reveal tilt is-soon" href="penny-paws/" style="--c:#d89a2b">
+<div class="ic"><img src="../img/icon_penny-paws.webp" alt="Coin Sort: Penny Paws" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>Coin Sort: Penny Paws</h3><span class="badge soon">Coming Soon</span>
+<p class="tg">Pareggia i piatti, le monete svaniscono.</p><p class="sh">Ordina le monete sui piatti di bilance dorate: pareggia i due piatti e guarda le monete svanire.</p>
+<span class="more">Scopri di più →</span></div></a></div></div><div class="tpanel" id="t-azione" data-p="azione" style="--c:#ff5a6e"><h3 class="thead">Azione e mistero</h3><div class="grid"><a class="card reveal tilt" href="cellmate-crew/" style="--c:#ff2d55">
+<div class="ic"><img src="../img/icon_cellmate.webp" alt="Crowd Runner: Cellmate Crew" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>Crowd Runner: Cellmate Crew</h3><span class="badge live">Su Google Play</span>
+<p class="tg">Un uomo innocente. Una banda di compagni di cella.</p><p class="sh">Guida Tank, un carcerato innocente in canotta, e fai crescere la tua banda di compagni di cella.</p>
+<span class="more">Scopri di più →</span></div></a><a class="card reveal tilt" href="brick-brack/" style="--c:#ff8a2a">
+<div class="ic"><img src="../img/icon_brick-brack.webp" alt="Brick-Brack: Brick Breaker" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>Brick-Brack: Brick Breaker</h3><span class="badge live">Su Google Play</span>
+<p class="tg">Rompi il vetro di Murano.</p><p class="sh">Mira, rimbalza e rompi i mattoni di vetro nella vetreria di Murano. 200 livelli.</p>
+<span class="more">Scopri di più →</span></div></a><a class="card reveal tilt" href="helix-prism/" style="--c:#b46bff">
+<div class="ic"><img src="../img/icon_helix-prism.webp" alt="Helix-Prism: Color Smash" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>Helix-Prism: Color Smash</h3><span class="badge live">Su Google Play</span>
+<p class="tg">Ruota la torre, abbina il colore, rompi gli anelli.</p><p class="sh">Una pallina di vetro rimbalza giù da una torre altissima e tu decidi dove atterra. 150 livelli, anche offline.</p>
+<span class="more">Scopri di più →</span></div></a><a class="card reveal tilt is-soon" href="cold-case/" style="--c:#c8902e">
+<div class="ic"><img src="../img/icon_cold-case.webp" alt="Cold Case: Who Is Lying?" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>Cold Case: Who Is Lying?</h3><span class="badge soon">Coming Soon</span>
+<p class="tg">Qualcuno mente. Sai provare chi?</p><p class="sh">Ogni caso è una breve indagine da pochi minuti: leggi le dichiarazioni dei sospettati, esplora la scena e smaschera la bugia.</p>
+<span class="more">Scopri di più →</span></div></a><a class="card reveal tilt is-soon" href="lanternkin/" style="--c:#f0a030">
+<div class="ic"><img src="../img/icon_lanternkin.webp" alt="Dungeon Crawler: Lanternkin" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>Dungeon Crawler: Lanternkin</h3><span class="badge soon">Coming Soon</span>
+<p class="tg">Ogni passo costa luce.</p><p class="sh">Dungeon crawler a un pollice: ogni passo costa luce. Raggiungi la scala vivo.</p>
+<span class="more">Scopri di più →</span></div></a></div></div><div class="tpanel" id="t-sfide" data-p="sfide" style="--c:#d9a441"><h3 class="thead">Carte e sfide</h3><div class="grid"><a class="card reveal tilt" href="goalfive/" style="--c:#ffcf33">
+<div class="ic"><img src="../img/icon_goalfive.webp" alt="GoalFIVE: Flick Soccer" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>GoalFIVE: Flick Soccer</h3><span class="badge live">Su Google Play</span>
+<p class="tg">Calcio da tavolo, a turni.</p><p class="sh">Sei pedine sempre in gioco, la tua squadra, i tuoi calciatori. Contro l&#x27;IA o contro un amico.</p>
+<span class="more">Scopri di più →</span></div></a><a class="card reveal tilt" href="corte-nobile/" style="--c:#d9a441">
+<div class="ic"><img src="../img/icon_cortenobile.webp" alt="Corte Nobile: Briscola" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>Corte Nobile: Briscola</h3><span class="badge live">Su Google Play</span>
+<p class="tg">Briscola e Brisca, alla corte dei nobili.</p><p class="sh">La Briscola e la Brisca con le carte tradizionali, contro l&#x27;IA a tre livelli. Si gioca offline.</p>
+<span class="more">Scopri di più →</span></div></a><a class="card reveal tilt" href="unico/" style="--c:#c8ff00">
+<div class="ic"><img src="../img/unico_icon.png" alt="UNICO" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>UNICO</h3><span class="badge live">Su Google Play</span>
+<p class="tg">Sii unico.</p><p class="sh">Scegli il numero più basso che nessun altro sceglie. Una sfida globale al giorno.</p>
+<span class="more">Scopri di più →</span></div></a></div></div><div class="tpanel" id="t-casino" data-p="casino" style="--c:#b46bff"><h3 class="thead">Casinò simulato 18+</h3><div class="grid"><a class="card reveal tilt is-soon" href="fruit-pachinko/" style="--c:#ff4f9a">
+<div class="ic"><img src="../img/icon_fruitpachinko.webp" alt="Fruit Machine Slots: Pachinko" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>Fruit Machine Slots: Pachinko</h3><span class="badge soon">Coming Soon</span>
+<p class="tg">Frutta, luci e una pioggia di palline.</p><p class="sh">Una fruit machine 5×5 che sfocia nel pachinko. Solo per divertimento, senza soldi veri. 18+.</p>
+<span class="more">Scopri di più →</span></div></a><a class="card reveal tilt is-soon" href="roulette-lab/" style="--c:#1f8a5b">
+<div class="ic"><img src="../img/icon_roulette-lab.webp" alt="Roulette Lab: European Casino" width="96" height="96" loading="lazy"></div>
+<div class="cb"><h3>Roulette Lab: European Casino</h3><span class="badge soon">Coming Soon</span>
+<p class="tg">Zero singolo, fiches finte, metodi da studiare.</p><p class="sh">Un simulatore di roulette europea per chi ama studiare il gioco. Solo fiches finte, niente soldi veri. 18+.</p>
+<span class="more">Scopri di più →</span></div></a></div></div></div></div></section>
+
+<section id="shop" class="more-s"><span id="plugin"></span><span id="premium"></span><div class="wrap"><div class="duo">
+<a class="card door reveal tilt" href="strumenti/" style="--c:#35e0ff"><div class="cb"><h3>Strumenti per chi crea</h3>
+<p class="sh">Template e kit per Godot 4, plugin per WooCommerce.</p>
+<span class="more">Vai agli strumenti →</span></div></a>
+<a class="card door reveal tilt" href="gift/#premium" style="--c:#c8ff00"><div class="cb"><h3><svg class="gmi" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9ZM2.5 7.5h19v3.5h-19zM12 7.5V21M12 7.5C10.5 4 6.5 3 6.5 5.5S10 7.5 12 7.5Zm0 0c1.5-3.5 5.5-4.5 5.5-2S14 7.5 12 7.5Z"/></svg> Hai il Premium? C&#x27;è un regalo</h3>
+<p class="sh">Con il Premium di uno dei nostri giochi ne ricevi un altro a tua scelta.</p>
+<span class="more">Come ritirarlo →</span></div></a>
+</div></div></section>
+
+<section id="valori"><div class="wrap"><h2 class="sec">Come lavoriamo</h2>
+<div class="vals">
+<div class="val reveal"><i>01</i><h3>Idee originali</h3><p>Ogni gioco ha una sua identità: niente copie, niente fotocopie.</p></div>
+<div class="val reveal"><i>02</i><h3>Gioco onesto</h3><p>Difficoltà mai truccata, aiuti dichiarati, premi sempre chiari: giochi sapendo come funziona.</p></div>
+<div class="val reveal"><i>03</i><h3>Pochi minuti, tanto gusto</h3><p>Pensati per le pause della giornata: si inizia subito, si smette quando si vuole.</p></div>
+</div></div></section>
+
+<section id="contatti"><div class="wrap center reveal"><h2 class="sec">Scrivici</h2>
+<p>Idee, domande, segnalazioni di bug: ci fa piacere sentirti. Sul nostro server Discord trovi un canale per ogni gioco.</p>
+<div class="cta mid"><a class="btn dc big" href="https://discord.gg/BsyJnebWuq" rel="noopener" target="_blank"><svg class="dci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5.2l-4.3 3.4A.9.9 0 0 1 8 20.7V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm4 5.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg>Entra nel Discord</a>
+<a class="btn big" href="mailto:giupuc75@gmail.com">giupuc75@gmail.com</a></div></div></section>
+</main>
+<footer><div class="wrap"><div><strong>HOLLIE LAB</strong><p>Piccolo studio indipendente di giochi per Android.</p></div>
+<div class="fr"><a href="mailto:giupuc75@gmail.com">giupuc75@gmail.com</a><a class="fdc" href="https://discord.gg/BsyJnebWuq" rel="noopener" target="_blank"><svg class="dci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5.2l-4.3 3.4A.9.9 0 0 1 8 20.7V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm4 5.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg>Community su Discord</a><a href="gift/#premium">Come ritirare il gioco in regalo</a><p class="muted">© 2026 Hollie Lab</p></div></div></footer>
+<script src="../assets/app.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4b64a333c482404bbeefd62850bbcda6"}'></script></body></html>

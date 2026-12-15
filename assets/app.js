@@ -1,11 +1,19 @@
 (function(){
 var doc=document.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* lingua */
-function setLang(l){doc.lang=l;try{localStorage.setItem('pl_lang',l)}catch(e){}}
-var saved=null;try{saved=localStorage.getItem('pl_lang')}catch(e){}
-setLang(saved||((navigator.language||'it').slice(0,2)==='it'?'it':'en'));
-var lb=document.getElementById('lang');
-if(lb)lb.addEventListener('click',function(){setLang(doc.lang==='it'?'en':'it')});
+/* Ogni lingua ha il suo indirizzo: inglese agli indirizzi di sempre, italiano sotto /it/.
+   Il pulsante in alto e' un link alla stessa pagina nell'altra lingua; qui si ricorda solo la scelta.
+   Unico passaggio automatico: chi ha il browser in italiano e non ha mai scelto l'inglese, dalla pagina
+   inglese va a quella italiana. Mai il contrario, cosi' i motori di ricerca leggono ogni pagina dov'e'. */
+var lb=document.getElementById('lang'),pick=null;
+try{pick=localStorage.getItem('pl_pick')}catch(e){}
+if(lb){
+  lb.addEventListener('click',function(){try{localStorage.setItem('pl_pick',lb.getAttribute('data-to'))}catch(e){}});
+  if(doc.lang==='en'&&pick!=='en'&&(navigator.language||'').slice(0,2).toLowerCase()==='it'&&
+     !/bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(navigator.userAgent)){
+    location.replace(lb.href+location.search+location.hash);return;
+  }
+}
 
 /* sfondo: numeri che fluttuano */
 var cv=document.getElementById('bg');
