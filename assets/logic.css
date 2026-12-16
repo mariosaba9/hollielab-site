@@ -1,0 +1,8 @@
+/* Pagina /logic-puzzles/ (logic_hub.py) */
+.lg-lead{max-width:760px}
+.lg-list{margin:0 0 6px 22px;padding:0;color:#d6d6e0;line-height:1.65;max-width:760px}.lg-list li{margin:8px 0}
+.lg-list a{color:var(--lime,#c8ff00)}
+.lg-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.lg-box{background:rgba(255,255,255,.04);border:1px solid var(--line,#2a2a38);border-radius:16px;padding:20px 22px}
+.lg-box h3{margin:0 0 8px;font-size:20px}.lg-box p{margin:0 0 10px;color:#d6d6e0;line-height:1.6}
+.lg-sec{margin-top:6px}
