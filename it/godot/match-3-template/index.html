@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Match-3 in Godot 4: come funziona e template pronto (756 livelli) · Hollie Lab</title>
+<meta name="description" content="Come si costruisce un match-3 in Godot 4: griglia, ricerca delle serie, cascate e livelli bilanciati. In più il nostro Match-3 Template con 756 livelli e una demo web gratuita.">
+<meta name="theme-color" content="#f5f6fb">
+<meta property="og:title" content="Match-3 in Godot 4: come funziona e template pronto (756 livelli) · Hollie Lab"><meta property="og:description" content="Come si costruisce un match-3 in Godot 4: griglia, ricerca delle serie, cascate e livelli bilanciati. In più il nostro Match-3 Template con 756 livelli e una demo web gratuita.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://unico-game.com/it/godot/match-3-template/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://unico-game.com/img/og/polamove.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://unico-game.com/it/godot/match-3-template/">
+<link rel="alternate" hreflang="en" href="https://unico-game.com/godot/match-3-template/">
+<link rel="alternate" hreflang="it" href="https://unico-game.com/it/godot/match-3-template/">
+<link rel="alternate" hreflang="x-default" href="https://unico-game.com/godot/match-3-template/">
+<link rel="icon" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/guides.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Con quali versioni di Godot funziona?", "acceptedAnswer": {"@type": "Answer", "text": "Godot 4.3 o più recente, provato sulla 4.7.2."}}, {"@type": "Question", "name": "Servono plugin o C#?", "acceptedAnswer": {"@type": "Answer", "text": "No: è GDScript tipizzato, senza plugin."}}, {"@type": "Question", "name": "C'è una versione gratuita?", "acceptedAnswer": {"@type": "Answer", "text": "C'è la demo web gratuita del gioco (30 livelli). Il sorgente completo è a pagamento."}}, {"@type": "Question", "name": "Include pubblicità e acquisti?", "acceptedAnswer": {"@type": "Answer", "text": "Include i punti di aggancio, già funzionanti ma vuoti. Si abbinano ai nostri kit Smart Ads (AdMob) e Remove Ads & IAP."}}]}</script>
+</head><body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header class="nav"><div class="nav-l"><a class="goback" id="goback" href="../" aria-label="Indietro / Back" title="Indietro / Back"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="logo" href="../../" aria-label="Hollie Lab"><img src="../../../img/hollielab_logo.webp" width="42" height="42" alt="" style="display:block;border-radius:12px"></a></div>
+<nav><a class="nav-play" href="../../play/">Gioca online</a><a href="../../#giochi">Giochi</a><a href="../../strumenti/">Strumenti</a><a href="../../gift/">Regalo Premium</a><a href="../../#valori">Come lavoriamo</a><a href="../../#contatti">Contatti</a>
+<a class="dc-nav" href="https://discord.gg/BsyJnebWuq" rel="noopener" target="_blank" aria-label="Discord"><svg class="dci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5.2l-4.3 3.4A.9.9 0 0 1 8 20.7V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm4 5.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg><span>Discord</span></a>
+<a class="lang" id="lang" href="../../../godot/match-3-template/" hreflang="en" lang="en" data-to="en">English</a></nav></header>
+
+<main>
+<section class="ng-s"><div class="wrap">
+<p class="eyebrow">Per sviluppatori Godot 4</p>
+<h1 class="sec">Match-3 in Godot 4: come funziona (e un template pronto)</h1>
+<p class="lead gd-lead">Il cuore di un match-3 si scrive in poche righe; il lavoro vero sono i livelli, l&#x27;effetto e il bilanciamento. Qui spieghiamo il meccanismo e, se vuoi saltare la parte lunga, trovi il template da cui è nato PolaMOVE.</p>
+<p class="muted gd-note">Il template funziona con Godot 4.3 o più recente (provato su 4.7.2), in GDScript tipizzato, senza plugin e senza C#.</p>
+</div></section>
+<section class="gd-sec"><div class="wrap"><h2 class="gd-h2">Il meccanismo in 6 passi</h2><ol class="tt-list"><li>Tieni la griglia in un array 2D: ogni cella contiene il tipo di tessera.</li><li>Il giocatore scambia due tessere vicine.</li><li>Cerca le serie di almeno 3 tessere uguali in riga o in colonna (vedi il codice sotto).</li><li>Se non ce ne sono, annulla lo scambio; altrimenti togli le tessere trovate.</li><li>Le tessere sopra scendono (gravità) e dall&#x27;alto ne arrivano di nuove.</li><li>Ripeti dal punto 3 finché non ci sono più serie: sono le cascate. A fine ciclo controlla che esista almeno una mossa valida, altrimenti rimescola.</li></ol></div></section><section class="gd-sec"><div class="wrap"><h2 class="gd-h2">Trovare le serie</h2><p class="gd-p">Questa funzione restituisce le posizioni di tutte le tessere in una serie di 3 o più (una serie di 4 viene coperta da due tris che si sovrappongono):</p><pre class="gd-code"><code>func find_matches(grid: Array) -&gt; Array:
+    var found := {}
+    for y in grid.size():
+        for x in grid[y].size():
+            var t = grid[y][x]
+            if t == null:
+                continue
+            # serie orizzontale di 3 o più
+            if x + 2 &lt; grid[y].size() and grid[y][x + 1] == t and grid[y][x + 2] == t:
+                for i in 3:
+                    found[Vector2i(x + i, y)] = true
+            # serie verticale di 3 o più
+            if y + 2 &lt; grid.size() and grid[y + 1][x] == t and grid[y + 2][x] == t:
+                for i in 3:
+                    found[Vector2i(x, y + i)] = true
+    return found.keys()</code></pre></div></section><section class="gd-sec"><div class="wrap"><h2 class="gd-h2">Il lavoro vero: i livelli</h2><p class="gd-p">Scrivere le regole è un weekend; bilanciare centinaia di livelli no. Nel nostro template ogni livello è stato giocato da bot e il limite di mosse è deciso da quante ne serve a un bot esperto, con una curva «a dente di sega» (il 9° livello difficile, il 10° facile). Gli obiettivi sono raccogliere colori, rompere il ghiaccio o raggiungere un punteggio.</p></div></section><section class="gd-sec"><div class="wrap"><h2 class="gd-h2">Cosa include il Match-3 Template</h2><ul class="tt-list"><li>Il gioco completo: home, mappa con 756 livelli, schermata di gioco con obiettivi, vittoria e sconfitta, pausa, impostazioni, tutorial.</li><li>Un generatore e verificatore di livelli (<code>tools/genera.gd</code>) per farne quanti ne vuoi, con lo stesso metodo.</li><li>4 potenziamenti con combinazioni e 3 booster che si comprano con le monete.</li><li>Missioni giornaliere, sfida del giorno, spedizione settimanale e collezione, tutto offline.</li><li>Particelle, bagliori, scosse, musica e oltre 20 effetti sonori; grafica inclusa e inglese + italiano.</li><li>Punti di aggancio per pubblicità, acquisti ed eventi, già funzionanti ma vuoti, senza vincoli a un SDK.</li></ul></div></section><section class="gd-sec"><div class="wrap"><h2 class="gd-h2">Provalo prima, gratis</h2><p class="gd-p">PolaMOVE, il gioco da cui nasce il template, ha una demo web con 30 livelli: si gioca nel browser, senza registrarsi.</p><p class="gd-p"><a class="btn" href="https://mariosaba9.itch.io/magnet-match-3-polamove" rel="noopener" target="_blank">Gioca la demo web su itch.io ↗</a></p></div></section><section class="gd-sec"><div class="wrap"><h2 class="gd-h2">Licenza</h2><p class="gd-p">Puoi usarlo in quanti giochi vuoi, gratuiti o commerciali. Non puoi rivendere il sorgente, i livelli o la grafica come template o pacchetto di risorse, e il tuo gioco deve avere nome, icona e aspetto propri.</p></div></section>
+<section><div class="wrap"><div class="ng-app reveal" style="--c:#35c9e0">
+<div><h2>Match-3 Template for Godot 4 · $19.99</h2><p>756 livelli, generatore, potenziamenti e grafica inclusa. Gli aggiornamenti sono gratuiti per chi compra.</p>
+<div class="cta"><a class="btn primary" href="https://mariosaba9.itch.io/match-3-template-godot-4" rel="noopener" target="_blank">Vai al Match-3 Template su itch.io</a>
+<a class="btn" href="../../strumenti/">Tutti i kit</a></div></div></div></div></section>
+<section><div class="wrap"><h2 class="sec">Continua da qui</h2><div class="grid ng-hub"><a class="card reveal tilt" href="../make-a-game-with-godot/" style="--c:#35c9e0"><div class="cb"><h3>📖 Come creare un gioco con Godot 4</h3><span class="more">Apri →</span></div></a><a class="card reveal tilt" href="../admob-plugin/" style="--c:#35c9e0"><div class="cb"><h3>💰 AdMob in Godot 4</h3><span class="more">Apri →</span></div></a><a class="card reveal tilt" href="../../polamove/" style="--c:#35c9e0"><div class="cb"><h3>🧲 PolaMOVE: il gioco su Google Play</h3><span class="more">Apri →</span></div></a></div></div></section>
+<section id="domande"><div class="wrap"><h2 class="sec">Domande frequenti</h2><div class="vals"><div class="val reveal"><h3>Con quali versioni di Godot funziona?</h3><p>Godot 4.3 o più recente, provato sulla 4.7.2.</p></div><div class="val reveal"><h3>Servono plugin o C#?</h3><p>No: è GDScript tipizzato, senza plugin.</p></div><div class="val reveal"><h3>C&#x27;è una versione gratuita?</h3><p>C&#x27;è la demo web gratuita del gioco (30 livelli). Il sorgente completo è a pagamento.</p></div><div class="val reveal"><h3>Include pubblicità e acquisti?</h3><p>Include i punti di aggancio, già funzionanti ma vuoti. Si abbinano ai nostri kit Smart Ads (AdMob) e Remove Ads &amp; IAP.</p></div></div></div></section>
+</main>
+<footer><div class="wrap"><div><strong>HOLLIE LAB</strong><p>Piccolo studio indipendente di giochi per Android.</p></div>
+<div class="fr"><a href="mailto:giupuc75@gmail.com">giupuc75@gmail.com</a><a class="fdc" href="https://discord.gg/BsyJnebWuq" rel="noopener" target="_blank"><svg class="dci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5.2l-4.3 3.4A.9.9 0 0 1 8 20.7V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm4 5.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg>Community su Discord</a><a href="../../gift/#premium">Come ritirare il gioco in regalo</a><a href="../../privacy/">Privacy</a><p class="muted">© 2026 Hollie Lab</p></div></div></footer>
+<script src="../../../assets/app.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4b64a333c482404bbeefd62850bbcda6"}'></script></body></html>

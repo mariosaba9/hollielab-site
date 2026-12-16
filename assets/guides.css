@@ -9,6 +9,12 @@
 .gd-c{flex:0 0 auto;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font:800 14px system-ui;background:var(--s2);color:var(--tx2)}
 .gd-f{background:var(--lime,#c8ff00);color:#12121c}.gd-x{color:#c8173f}
 .gd-z{background:rgba(10,150,189,.22)}.gd-o{background:rgba(255,140,40,.26)}
+/* Pagine Godot (godot_pages.py) */
+.gd-sec{padding:30px 0}.gd-h2{margin:0 0 12px;font-size:clamp(22px,3vw,28px);letter-spacing:-.02em}
+.gd-p{max-width:760px;color:var(--tx2,#3a3a4e);line-height:1.7;margin:0 0 12px}
+.gd-code{max-width:760px;margin:14px 0;padding:16px 18px;border-radius:14px;overflow-x:auto;background:#14172b;color:#e6eaff;font:13.5px/1.6 ui-monospace,Consolas,Menlo,monospace;box-shadow:var(--sh1)}
+.gd-code code{background:none;padding:0;color:inherit;font:inherit}
+.gd-p code,.tt-list code,.val code,.gd-note code,.gd-lead code{padding:2px 6px;border-radius:6px;background:var(--s2,#eef0f7);font:.92em ui-monospace,Consolas,Menlo,monospace;color:var(--ink,#12121c)}
 .gd-t{background:rgba(63,191,106,.3)}.gd-a{background:rgba(255,140,40,.3)}
 .gd-c.new{box-shadow:0 0 0 2px var(--ac,#3d8600)}
 .gd-arrow{color:var(--mu);padding-left:11px;line-height:1}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdMob in Godot 4: plugin, installazione ed errori comuni · Hollie Lab</title>
+<meta name="description" content="Come usare AdMob in Godot 4 su Android: il plugin gratuito di Poing Studios, installazione in 4 passi, esempio di codice, errori comuni e il nostro kit Smart Ads per la logica degli annunci.">
+<meta name="theme-color" content="#f5f6fb">
+<meta property="og:title" content="AdMob in Godot 4: plugin, installazione ed errori comuni · Hollie Lab"><meta property="og:description" content="Come usare AdMob in Godot 4 su Android: il plugin gratuito di Poing Studios, installazione in 4 passi, esempio di codice, errori comuni e il nostro kit Smart Ads per la logica degli annunci.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://unico-game.com/it/godot/admob-plugin/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://unico-game.com/img/og/hollie-lab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://unico-game.com/it/godot/admob-plugin/">
+<link rel="alternate" hreflang="en" href="https://unico-game.com/godot/admob-plugin/">
+<link rel="alternate" hreflang="it" href="https://unico-game.com/it/godot/admob-plugin/">
+<link rel="alternate" hreflang="x-default" href="https://unico-game.com/godot/admob-plugin/">
+<link rel="icon" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/guides.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Il plugin di Poing Studios è gratuito?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, è open source con licenza MIT. Nel kit Smart Ads è incluso senza modifiche, per comodità."}}, {"@type": "Question", "name": "Funziona su iOS?", "acceptedAnswer": {"@type": "Answer", "text": "Il plugin di Poing Studios supporta anche iOS, ma il nostro kit è provato solo su Android."}}, {"@type": "Question", "name": "Posso provare gli annunci senza telefono?", "acceptedAnswer": {"@type": "Answer", "text": "Con Smart Ads sì: nell'editor e su computer simula interstitial, video con premio e banner con lo stesso comportamento."}}, {"@type": "Question", "name": "Come tolgo la pubblicità dopo un acquisto?", "acceptedAnswer": {"@type": "Answer", "text": "Con Smart Ads basta SmartAds.set_ads_removed(true) dopo l'acquisto; i video con premio restano disponibili, se vuoi."}}]}</script>
+</head><body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header class="nav"><div class="nav-l"><a class="goback" id="goback" href="../" aria-label="Indietro / Back" title="Indietro / Back"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="logo" href="../../" aria-label="Hollie Lab"><img src="../../../img/hollielab_logo.webp" width="42" height="42" alt="" style="display:block;border-radius:12px"></a></div>
+<nav><a class="nav-play" href="../../play/">Gioca online</a><a href="../../#giochi">Giochi</a><a href="../../strumenti/">Strumenti</a><a href="../../gift/">Regalo Premium</a><a href="../../#valori">Come lavoriamo</a><a href="../../#contatti">Contatti</a>
+<a class="dc-nav" href="https://discord.gg/BsyJnebWuq" rel="noopener" target="_blank" aria-label="Discord"><svg class="dci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5.2l-4.3 3.4A.9.9 0 0 1 8 20.7V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm4 5.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg><span>Discord</span></a>
+<a class="lang" id="lang" href="../../../godot/admob-plugin/" hreflang="en" lang="en" data-to="en">English</a></nav></header>
+
+<main>
+<section class="ng-s"><div class="wrap">
+<p class="eyebrow">Per sviluppatori Godot 4</p>
+<h1 class="sec">AdMob in Godot 4: plugin, installazione ed errori comuni</h1>
+<p class="lead gd-lead">Per mostrare annunci AdMob in un gioco Godot 4 per Android serve un plugin che parli con l&#x27;SDK di Google. Il più usato è gratuito e open source; qui vedi come installarlo e dove si sbaglia più spesso.</p>
+<p class="muted gd-note">Serve un tuo account AdMob e vanno rispettate le regole AdMob. Godot 4.3 o più recente, esportazione Android con <code>Use Gradle Build</code>.</p>
+</div></section>
+<section class="gd-sec"><div class="wrap"><h2 class="gd-h2">Il plugin: Poing Studios (gratis, licenza MIT)</h2><p class="gd-p">Il plugin AdMob di Poing Studios fa il lavoro nativo con l&#x27;SDK Google Mobile Ads. Lo trovi su GitHub e nella Asset Library di Godot; è gratuito.</p><p class="gd-p"><a class="btn" href="https://github.com/poingstudios/godot-admob-plugin" rel="noopener" target="_blank">Il plugin su GitHub ↗</a></p></div></section><section class="gd-sec"><div class="wrap"><h2 class="gd-h2">Installazione in 4 passi</h2><ol class="tt-list"><li>Copia la cartella <code>addons/admob/</code> nel progetto.</li><li>In <code>Project → Project Settings → Plugins</code> attiva il plugin AdMob.</li><li>Inserisci il tuo App ID AdMob (<code>ca-app-pub-xxxxxxxx~yyyyyyyy</code>) nelle impostazioni del progetto, sezione Admob → Android. Per le prove usa l&#x27;App ID di test di Google.</li><li><code>Project → Install Android Build Template</code>, poi nel preset Android attiva <code>Use Gradle Build</code> e i permessi Internet e Access Network State.</li></ol></div></section><section class="gd-sec"><div class="wrap"><h2 class="gd-h2">Il problema vero è la logica intorno al plugin</h2><p class="gd-p">Quando «gli annunci non rendono», di solito non è colpa dell&#x27;SDK. Gli errori più comuni:</p><ul class="tt-list"><li>Un interstitial non ancora caricato viene saltato, ma il contatore si azzera lo stesso.</li><li>Un caricamento fallito non viene mai ritentato: dopo un problema di rete non ci sono più annunci per tutta la sessione.</li><li>Gli annunci restano in memoria per ore, ma scadono dopo un&#x27;ora.</li><li>Il pulsante del video con premio dà il premio anche se il video non è partito, oppure non fa niente.</li></ul></div></section><section class="gd-sec"><div class="wrap"><h2 class="gd-h2">Se qualcosa non funziona</h2><ul class="tt-list"><li>Errore tipo «singleton not found»: controlla che il plugin sia attivo, che il build template Android sia installato, che <code>Use Gradle Build</code> sia attivo e che stia girando su un telefono (nell&#x27;editor sul computer non esiste il livello Android).</li><li>Non toccare mai i tuoi annunci veri mentre sviluppi: usa gli annunci di test (è una regola AdMob).</li><li>In Europa serve il modulo di consenso (Google UMP) prima di mostrare annunci personalizzati.</li></ul></div></section><section class="gd-sec"><div class="wrap"><h2 class="gd-h2">Un esempio di logica già pronta</h2><p class="gd-p">Con il nostro kit Smart Ads le regole sono già dentro, tu chiami tre funzioni:</p><pre class="gd-code"><code>func _ready() -&gt; void:
+    SmartAds.configure({
+        &quot;interstitial&quot;: &quot;ca-app-pub-XXXX/IIII&quot;,
+        &quot;rewarded&quot;: &quot;ca-app-pub-XXXX/RRRR&quot;,
+        &quot;banner&quot;: &quot;ca-app-pub-XXXX/BBBB&quot;,
+    })
+
+func on_level_won() -&gt; void:
+    SmartAds.note_win()
+
+func on_next_pressed() -&gt; void:
+    SmartAds.show_interstitial_if_due(load_next_level)
+
+func on_double_coins_pressed() -&gt; void:
+    SmartAds.show_rewarded(&quot;double_coins&quot;,
+        func(): coins *= 2,
+        func(): toast(&quot;Video not available&quot;))</code></pre></div></section>
+<section><div class="wrap"><div class="ng-app reveal" style="--c:#35c9e0">
+<div><h2>Smart Ads: AdMob for Godot 4 · $9.99</h2><p>Frequenza degli interstitial, nuovi tentativi, video con premio onesti, banner adattivo, consenso GDPR e simulatore da computer. Include il plugin di Poing Studios (MIT) e 34 test.</p>
+<div class="cta"><a class="btn primary" href="https://mariosaba9.itch.io/smart-ads-admob-for-godot-4-pacing-rewarded-banner-consent" rel="noopener" target="_blank">Vai a Smart Ads su itch.io</a>
+<a class="btn" href="../../strumenti/">Tutti i kit</a></div></div></div></div></section>
+<section><div class="wrap"><h2 class="sec">Continua da qui</h2><div class="grid ng-hub"><a class="card reveal tilt" href="../make-a-game-with-godot/" style="--c:#35c9e0"><div class="cb"><h3>📖 Come creare un gioco con Godot 4</h3><span class="more">Apri →</span></div></a><a class="card reveal tilt" href="../match-3-template/" style="--c:#35c9e0"><div class="cb"><h3>🧩 Match-3 in Godot 4</h3><span class="more">Apri →</span></div></a><a class="card reveal tilt" href="https://mariosaba9.itch.io/remove-ads-iap-google-play-billing-godot-4" style="--c:#35c9e0" rel=noopener target=_blank><div class="cb"><h3>🛒 Remove Ads &amp; IAP (itch.io)</h3><span class="more">Apri →</span></div></a></div></div></section>
+<section id="domande"><div class="wrap"><h2 class="sec">Domande frequenti</h2><div class="vals"><div class="val reveal"><h3>Il plugin di Poing Studios è gratuito?</h3><p>Sì, è open source con licenza MIT. Nel kit Smart Ads è incluso senza modifiche, per comodità.</p></div><div class="val reveal"><h3>Funziona su iOS?</h3><p>Il plugin di Poing Studios supporta anche iOS, ma il nostro kit è provato solo su Android.</p></div><div class="val reveal"><h3>Posso provare gli annunci senza telefono?</h3><p>Con Smart Ads sì: nell&#x27;editor e su computer simula interstitial, video con premio e banner con lo stesso comportamento.</p></div><div class="val reveal"><h3>Come tolgo la pubblicità dopo un acquisto?</h3><p>Con Smart Ads basta <code>SmartAds.set_ads_removed(true)</code> dopo l&#x27;acquisto; i video con premio restano disponibili, se vuoi.</p></div></div></div></section>
+</main>
+<footer><div class="wrap"><div><strong>HOLLIE LAB</strong><p>Piccolo studio indipendente di giochi per Android.</p></div>
+<div class="fr"><a href="mailto:giupuc75@gmail.com">giupuc75@gmail.com</a><a class="fdc" href="https://discord.gg/BsyJnebWuq" rel="noopener" target="_blank"><svg class="dci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5.2l-4.3 3.4A.9.9 0 0 1 8 20.7V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm4 5.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg>Community su Discord</a><a href="../../gift/#premium">Come ritirare il gioco in regalo</a><a href="../../privacy/">Privacy</a><p class="muted">© 2026 Hollie Lab</p></div></div></footer>
+<script src="../../../assets/app.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4b64a333c482404bbeefd62850bbcda6"}'></script></body></html>
