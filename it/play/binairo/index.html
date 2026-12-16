@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Binairo online gratis: il puzzle del giorno (Takuzu) · Hollie Lab</title>
+<meta name="description" content="Gioca a Binairo (Takuzu) online, gratis e senza registrazione: un puzzle nuovo ogni giorno, archivio degli ultimi 30 giorni, regole e trucchi.">
+<meta name="theme-color" content="#f5f6fb">
+<meta property="og:title" content="Binairo online gratis: il puzzle del giorno (Takuzu) · Hollie Lab"><meta property="og:description" content="Gioca a Binairo (Takuzu) online, gratis e senza registrazione: un puzzle nuovo ogni giorno, archivio degli ultimi 30 giorni, regole e trucchi.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://unico-game.com/it/play/binairo/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://unico-game.com/img/og/lilystone.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://unico-game.com/it/play/binairo/">
+<link rel="alternate" hreflang="en" href="https://unico-game.com/play/binairo/">
+<link rel="alternate" hreflang="it" href="https://unico-game.com/it/play/binairo/">
+<link rel="alternate" hreflang="x-default" href="https://unico-game.com/play/binairo/">
+<link rel="icon" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "È gratis? Serve registrarsi?", "acceptedAnswer": {"@type": "Answer", "text": "È gratis e si gioca subito, senza registrazione. I progressi restano salvati su questo dispositivo, nel tuo browser."}}, {"@type": "Question", "name": "Quando cambia il puzzle del giorno?", "acceptedAnswer": {"@type": "Answer", "text": "A mezzanotte, ora tua. I puzzle degli ultimi 30 giorni restano giocabili nell'archivio."}}, {"@type": "Question", "name": "Come si gioca dal telefono?", "acceptedAnswer": {"@type": "Answer", "text": "Tocca una casella: la prima volta compare uno 0, la seconda un 1, la terza si svuota. Sul computer, il clic destro fa il giro al contrario."}}, {"@type": "Question", "name": "Binairo e Takuzu sono lo stesso gioco?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: è lo stesso rompicapo con nomi diversi (si trova anche come Binary Puzzle o Takuzu). Le regole sono identiche."}}, {"@type": "Question", "name": "Ogni puzzle ha una sola soluzione?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, e si trova con la logica, senza tirare a indovinare. Se sei bloccato, c'è la guida con i trucchi e il risolutore gratuito: ti dice da dove ripartire."}}]}</script>
+</head><body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header class="nav"><div class="nav-l"><a class="goback" id="goback" href="../" aria-label="Indietro / Back" title="Indietro / Back"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="logo" href="../../" aria-label="Hollie Lab"><img src="../../../img/hollielab_logo.webp" width="42" height="42" alt="" style="display:block;border-radius:12px"></a></div>
+<nav><a class="nav-play" href="../../play/">Gioca online</a><a href="../../#giochi">Giochi</a><a href="../../strumenti/">Strumenti</a><a href="../../gift/">Regalo Premium</a><a href="../../#valori">Come lavoriamo</a><a href="../../#contatti">Contatti</a>
+<a class="dc-nav" href="https://discord.gg/BsyJnebWuq" rel="noopener" target="_blank" aria-label="Discord"><svg class="dci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5.2l-4.3 3.4A.9.9 0 0 1 8 20.7V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm4 5.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg><span>Discord</span></a>
+<a class="lang" id="lang" href="../../../play/binairo/" hreflang="en" lang="en" data-to="en">English</a></nav></header>
+
+<main>
+<section class="ng-s"><div class="wrap">
+<p class="eyebrow">Gioca online · gratis</p>
+<h1 class="sec">Binairo online: il puzzle del giorno</h1>
+<p class="muted ng-intro">Riempi la griglia di 0 e 1: mai tre uguali di fila, tanti 0 quanti 1 in ogni riga e colonna. Un puzzle nuovo ogni giorno, uguale per tutti.</p>
+<div id="bp" class="ng">
+<div class="ng-head"><div><h2 id="bp-title">Puzzle del giorno</h2><p id="bp-sub" class="muted"></p></div>
+<div class="ng-meta"><span id="bp-streak"></span><span id="bp-time" class="ng-time" aria-label="Tempo">0:00</span></div></div>
+<div class="ng-tools" role="toolbar">
+<button type="button" id="bp-undo" class="ng-b" disabled><i>↶</i>Annulla</button>
+<button type="button" id="bp-reset" class="ng-b"><i>⟲</i>Ricomincia</button></div>
+<div id="bp-board" class="ng-board bp-board"></div>
+<noscript><p class="center">Per giocare serve JavaScript attivo nel browser.</p></noscript>
+<p class="muted ng-tip">Tocca una casella: 0, poi 1, poi vuota (clic destro: al contrario). Bloccato? Prova il <a href="../../free-tools/binairo-solver/">risolutore gratuito</a> o leggi la <a href="../../guides/how-to-play-binairo/">guida</a>.</p>
+<div id="bp-win" class="ng-win" hidden></div>
+</div>
+<h2 class="ng-h">Giorni passati</h2>
+<div id="bp-archive" class="ng-list"></div>
+<h2 class="ng-h">Per iniziare: griglie piccole</h2>
+<div id="bp-warm" class="ng-list"></div>
+</div></section>
+
+<section id="regole"><div class="wrap"><h2 class="sec">Come si gioca a Binairo</h2>
+<div class="vals"><div class="val reveal"><i>01</i><h3>Solo 0 e 1</h3><p>Ogni casella contiene uno 0 o un 1. Le caselle già scritte sono i tuoi indizi e non si cambiano.</p></div><div class="val reveal"><i>02</i><h3>Mai tre uguali di fila</h3><p>Non possono esserci tre 0 o tre 1 vicini, né in riga né in colonna.</p></div><div class="val reveal"><i>03</i><h3>Tanti 0 quanti 1</h3><p>Ogni riga e ogni colonna ha lo stesso numero di 0 e di 1: in una riga da 8 caselle, quattro 0 e quattro 1.</p></div><div class="val reveal"><i>04</i><h3>Niente righe o colonne uguali</h3><p>Due righe non possono essere identiche, e lo stesso vale per le colonne. Ogni puzzle ha una sola soluzione e si risolve ragionando.</p></div></div>
+<h3 class="ng-h">Tre trucchi per partire</h3>
+<ul class="ng-tips"><li>Due numeri uguali vicini: ai lati ci va l&#x27;altro numero (00 diventa 1001).</li><li>Due numeri uguali con una casella in mezzo: la casella in mezzo è l&#x27;altro numero (1 _ 1 diventa 101).</li><li>Quando una riga ha già tutti i suoi 0 (o tutti i suoi 1), le caselle libere sono l&#x27;altro numero.</li></ul></div></section>
+
+<section><div class="wrap"><div class="ng-app reveal" style="--c:#35c9e0">
+<img src="../../../img/icon_lilystone.webp" alt="Lilystone: Binary Puzzle" width="96" height="96" loading="lazy">
+<div><h2>Ti è piaciuto? Lilystone ha molte più griglie</h2>
+<p>Lilystone: Binary Puzzle è il gioco completo per Android: stessa regola, centinaia di griglie, suggerimenti onesti e un giardino da far fiorire.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.pucalabs.lilystone&utm_source=hollielab_site&utm_medium=web&utm_campaign=play_binairo" rel="noopener">Scarica gratis su Google Play</a>
+<a class="btn" href="../../lilystone/">Scopri il gioco</a></div></div></div></div></section>
+
+<section id="domande"><div class="wrap"><h2 class="sec">Domande frequenti</h2>
+<div class="vals"><div class="val reveal"><h3>È gratis? Serve registrarsi?</h3><p>È gratis e si gioca subito, senza registrazione. I progressi restano salvati su questo dispositivo, nel tuo browser.</p></div><div class="val reveal"><h3>Quando cambia il puzzle del giorno?</h3><p>A mezzanotte, ora tua. I puzzle degli ultimi 30 giorni restano giocabili nell&#x27;archivio.</p></div><div class="val reveal"><h3>Come si gioca dal telefono?</h3><p>Tocca una casella: la prima volta compare uno 0, la seconda un 1, la terza si svuota. Sul computer, il clic destro fa il giro al contrario.</p></div><div class="val reveal"><h3>Binairo e Takuzu sono lo stesso gioco?</h3><p>Sì: è lo stesso rompicapo con nomi diversi (si trova anche come Binary Puzzle o Takuzu). Le regole sono identiche.</p></div><div class="val reveal"><h3>Ogni puzzle ha una sola soluzione?</h3><p>Sì, e si trova con la logica, senza tirare a indovinare. Se sei bloccato, c&#x27;è la guida con i trucchi e il risolutore gratuito: ti dice da dove ripartire.</p></div></div></div></section>
+</main>
+<script>window.BP_T={"today": "Puzzle del giorno n. {n}", "day": "Puzzle n. {n}", "todayShort": "Oggi", "warm": "Riscaldamento", "warmN": "Griglia {n}", "grid": "Griglia di Binairo {n} per {n}", "confirm": "Ricominciare questo puzzle da capo?", "solved": "Risolto!", "winTitle": "Tutto in equilibrio", "time": "Tempo {t}", "streak": "{n} giorni di fila", "share": "Condividi il risultato", "copied": "Copiato!", "shareTxt": "Binairo del giorno n. {n} ({s}) risolto in {t}.", "shareWarm": "Binairo {s} risolto in {t}.", "app": "Altre griglie su Google Play", "tomorrow": "Domani ti aspetta un puzzle nuovo. Intanto puoi giocare i giorni passati qui sotto.", "more": "Scegli un altro puzzle qui sotto.", "play": "https://play.google.com/store/apps/details?id=com.pucalabs.lilystone&utm_source=hollielab_site&utm_medium=web&utm_campaign=play_binairo"};</script>
+<script src="../../../assets/binairo-data.js"></script><script src="../../../assets/binairoplay.js"></script>
+<footer><div class="wrap"><div><strong>HOLLIE LAB</strong><p>Piccolo studio indipendente di giochi per Android.</p></div>
+<div class="fr"><a href="mailto:giupuc75@gmail.com">giupuc75@gmail.com</a><a class="fdc" href="https://discord.gg/BsyJnebWuq" rel="noopener" target="_blank"><svg class="dci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5.2l-4.3 3.4A.9.9 0 0 1 8 20.7V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm4 5.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg>Community su Discord</a><a href="../../gift/#premium">Come ritirare il gioco in regalo</a><a href="../../privacy/">Privacy</a><p class="muted">© 2026 Hollie Lab</p></div></div></footer>
+<script src="../../../assets/app.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4b64a333c482404bbeefd62850bbcda6"}'></script></body></html>

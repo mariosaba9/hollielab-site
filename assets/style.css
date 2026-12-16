@@ -335,3 +335,19 @@ footer .fr a:hover,.fdc:hover{color:var(--ac)}
 @keyframes ttpop{from{transform:scale(.3)}to{transform:scale(1)}}
 @keyframes ttcheer{0%{transform:scale(1)}40%{transform:scale(1.28) rotate(-6deg)}100%{transform:scale(1)}}
 .pl-c.pl-tree{fill:#e3f3e6;stroke:#b9dfc2}
+
+/* Binairo giocabile (17/12/2026): riusa le classi .ng-* del Nonogram */
+.bp-board{grid-template-columns:auto}
+.bp-cells{background:#ffffff}
+.bp-c{display:flex;align-items:center;justify-content:center;font:800 calc(var(--cell)*.52)/1 system-ui;color:var(--tx);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bp-c:hover:not(.fix){background:rgba(0,166,214,.07)}
+.bp-c.v0{color:#0092c0;background:rgba(0,166,214,.1)}
+.bp-c.v1{color:#c27a00;background:rgba(255,180,40,.16)}
+.bp-c.fix{cursor:default;background:#eceef7;color:var(--ink,#12121c)}
+.bp-c.fix.v0,.bp-c.fix.v1{background:#eceef7}
+.bp-c.bad{background:rgba(232,38,95,.2);box-shadow:inset 0 0 0 2px rgba(232,38,95,.7);color:#c0123f}
+.ng-board.won .bp-c{cursor:default;animation:bpcheer .6s ease both}
+.ng-board.won .bp-c.bad{background:inherit;box-shadow:none}
+@keyframes bpcheer{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+.pl-b{font:800 22px system-ui}.pl-b0{fill:#0092c0}.pl-b1{fill:#c27a00}
+.pl-game:nth-child(3):last-child:nth-child(odd){grid-column:1/-1;justify-content:center}
