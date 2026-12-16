@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crucipixel da stampare in PDF: puzzle gratis con soluzioni · Hollie Lab</title>
+<meta name="description" content="Genera crucipixel (nonogram) da stampare o salvare in PDF: scegli dimensione e quantità, con le soluzioni in fondo. Gratis e senza registrazione.">
+<meta name="theme-color" content="#0b0b10">
+<meta property="og:title" content="Crucipixel da stampare in PDF: puzzle gratis con soluzioni · Hollie Lab"><meta property="og:description" content="Genera crucipixel (nonogram) da stampare o salvare in PDF: scegli dimensione e quantità, con le soluzioni in fondo. Gratis e senza registrazione.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://unico-game.com/it/free-tools/printable-nonogram/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://unico-game.com/img/og/petal-atlas.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://unico-game.com/it/free-tools/printable-nonogram/">
+<link rel="alternate" hreflang="en" href="https://unico-game.com/free-tools/printable-nonogram/">
+<link rel="alternate" hreflang="it" href="https://unico-game.com/it/free-tools/printable-nonogram/">
+<link rel="alternate" hreflang="x-default" href="https://unico-game.com/free-tools/printable-nonogram/">
+<link rel="icon" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Come ottengo un PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Premi «Stampa» e, come stampante, scegli «Salva come PDF» (o «Microsoft Print to PDF»). Funziona sul computer, su telefono e tablet."}}, {"@type": "Question", "name": "Posso usarli in classe o in una rivista?", "acceptedAnswer": {"@type": "Answer", "text": "In classe e a casa sì, liberamente. Per usi commerciali scrivici."}}, {"@type": "Question", "name": "I puzzle sono sempre diversi?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, ogni volta che premi «Crea» nascono griglie nuove, a caso."}}]}</script>
+</head><body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header class="nav"><div class="nav-l"><a class="goback" id="goback" href="../" aria-label="Indietro / Back" title="Indietro / Back"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="logo" href="../../" aria-label="Hollie Lab"><img src="../../../img/hollielab_logo.webp" width="42" height="42" alt="" style="display:block;border-radius:12px"></a></div>
+<nav><a class="nav-play" href="../../play/">Gioca online</a><a href="../../#giochi">Giochi</a><a href="../../strumenti/">Strumenti</a><a href="../../gift/">Regalo Premium</a><a href="../../#valori">Come lavoriamo</a><a href="../../#contatti">Contatti</a>
+<a class="dc-nav" href="https://discord.gg/BsyJnebWuq" rel="noopener" target="_blank" aria-label="Discord"><svg class="dci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5.2l-4.3 3.4A.9.9 0 0 1 8 20.7V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm4 5.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg><span>Discord</span></a>
+<a class="lang" id="lang" href="../../../free-tools/printable-nonogram/" hreflang="en" lang="en" data-to="en">English</a></nav></header>
+
+<main data-nt="print">
+<section class="ng-s"><div class="wrap">
+<p class="eyebrow">Strumento gratuito · nel browser · senza registrazione</p>
+<h1 class="sec">Crucipixel da stampare</h1>
+<p class="muted ng-intro">Scegli la dimensione e quanti puzzle ti servono: lo strumento li crea (con una sola soluzione, se vuoi) e li prepara per la stampa, uno per pagina. Per avere un PDF scegli «Salva come PDF» nella finestra di stampa.</p>
+<div id="nt" class="ng nt" data-tool="print"><div class="nt-grid3">
+<label class="nt-f"><span>Dimensione</span><select id="pr-size"><option value="5">5×5</option><option value="8">8×8</option><option value="10" selected>10×10</option><option value="12">12×12</option><option value="15">15×15</option><option value="20">20×20</option><option value="25">25×25</option></select></label>
+<label class="nt-f"><span>Quanti puzzle</span><select id="pr-count"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label>
+<label class="nt-f"><span>Caselle piene</span><select id="pr-dens"><option value="45">Poche</option><option value="55" selected>Medie</option><option value="65">Molte</option></select></label></div>
+<div class="nt-checks"><label class="nt-chk"><input type="checkbox" id="pr-uniq" checked><span>Una sola soluzione</span></label>
+<label class="nt-chk"><input type="checkbox" id="pr-withsol" checked><span>Soluzioni nell&#x27;ultima pagina</span></label>
+<label class="nt-chk"><input type="checkbox" id="pr-sol"><span>Mostra la soluzione nell&#x27;anteprima</span></label></div>
+<div class="ng-tools"><button type="button" id="pr-go" class="ng-b on"><i>✦</i>Crea</button></div>
+<p id="nt-msg" class="nt-msg" hidden></p><div id="nt-out" class="nt-out"></div>
+<div id="pr-bar" class="nt-bar" hidden><button type="button" id="pr-print" class="ng-b on"><i>🖨</i>Stampa / Salva in PDF</button>
+<button type="button" id="pr-png" class="ng-b">Scarica il primo (PNG)</button></div>
+<noscript><p class="center">Per usare lo strumento serve JavaScript attivo nel browser.</p></noscript></div>
+</div></section>
+<section><div class="wrap"><h2 class="sec">Come si usa</h2><div class="vals"><div class="val reveal"><i>01</i><h3>Scegli dimensione e quantità</h3><p>Da 5×5 per iniziare a 25×25 per i più esperti, da 1 a 6 puzzle per foglio di stampa.</p></div><div class="val reveal"><i>02</i><h3>Crea e guarda l&#x27;anteprima</h3><p>Premi «Crea». Con «Una sola soluzione» attiva, lo strumento scarta le griglie ambigue. Puoi sbirciare la soluzione dell&#x27;anteprima.</p></div><div class="val reveal"><i>03</i><h3>Stampa o salva in PDF</h3><p>Premi «Stampa»: nella finestra scegli la stampante oppure «Salva come PDF». Le soluzioni sono nell&#x27;ultima pagina.</p></div></div></div></section>
+<section><div class="wrap"><h2 class="sec">Altri strumenti gratuiti</h2><div class="grid ng-hub"><a class="card reveal tilt" href="../nonogram-solver/" style="--c:#c0605e"><div class="cb"><h3>🧩 Risolutore di crucipixel</h3><p class="tg">Scrivi gli indizi, ottieni la soluzione.</p><span class="more">Apri →</span></div></a><a class="card reveal tilt" href="../image-to-nonogram/" style="--c:#c0605e"><div class="cb"><h3>🖼️ Da immagine a crucipixel</h3><p class="tg">Trasforma una tua immagine in un puzzle.</p><span class="more">Apri →</span></div></a></div></div></section>
+<section><div class="wrap"><div class="ng-app reveal" style="--c:#c0605e">
+<img src="../../../img/icon_petal-atlas.webp" alt="Nonogram: Petal Atlas" width="96" height="96" loading="lazy">
+<div><h2>Ti piacciono i crucipixel? Prova il gioco completo</h2>
+<p>Nonogram: Petal Atlas ha 180 fiori da scoprire, griglie 5×5, 10×10 e 15×15 e una sfida ogni giorno. Gratis su Android.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.pucalabs.petalatlas&utm_source=hollielab_site&utm_medium=web&utm_campaign=tool_print" rel="noopener">Scarica gratis su Google Play</a>
+<a class="btn" href="../../play/nonogram/">Gioca online</a></div></div></div></div></section>
+<section id="domande"><div class="wrap"><h2 class="sec">Domande frequenti</h2><div class="vals"><div class="val reveal"><h3>Come ottengo un PDF?</h3><p>Premi «Stampa» e, come stampante, scegli «Salva come PDF» (o «Microsoft Print to PDF»). Funziona sul computer, su telefono e tablet.</p></div><div class="val reveal"><h3>Posso usarli in classe o in una rivista?</h3><p>In classe e a casa sì, liberamente. Per usi commerciali scrivici.</p></div><div class="val reveal"><h3>I puzzle sono sempre diversi?</h3><p>Sì, ogni volta che premi «Crea» nascono griglie nuove, a caso.</p></div></div></div></section>
+</main>
+<script>window.NT_T={"puzzleN": "Crucipixel n. {n} · {w}×{h}", "solutions": "Soluzioni", "printFoot": "Riempi le caselle seguendo i numeri · Hollie Lab · unico-game.com", "print": "Stampa / PDF", "dlSol": "Scarica la soluzione (PNG)", "needBoth": "Scrivi gli indizi sia delle righe sia delle colonne.", "tooLarge": "La griglia può essere al massimo 40×40.", "tooBig": "{what} {n}: gli indizi non entrano in {size} caselle.", "rowWord": "Riga", "colWord": "Colonna", "sumDiff": "Gli indizi non tornano: le righe sommano {a} caselle piene, le colonne {b}.", "none": "Questi indizi non hanno nessuna soluzione: controlla di non aver sbagliato un numero.", "unknown": "La griglia è troppo difficile da risolvere qui: prova con una più piccola.", "unique": "Risolto: {w}×{h}, una sola soluzione.", "multiple": "Soluzione trovata, ma ce ne sono altre con gli stessi indizi.", "found": "Soluzione trovata (non siamo riusciti a escludere che ce ne siano altre).", "imgInfo": "Griglia {w}×{h}, {n} caselle piene.", "checking": "Controllo la soluzione…", "empty": "Il puzzle è vuoto: abbassa la soglia o scegli un'altra immagine.", "notImage": "Questo file non è un'immagine che il browser riesce ad aprire.", "im_unique": "Ottimo: il puzzle ha una sola soluzione.", "im_multiple": "Il puzzle ha più di una soluzione: ritocca qualche casella o cambia soglia.", "im_found": "Puzzle risolvibile (non abbiamo potuto escludere altre soluzioni).", "im_none": "Nessuna soluzione: riprova.", "im_unknown": "Puzzle molto grande: non siamo riusciti a controllarlo del tutto.", "generating": "Creo i puzzle…", "ready": "Pronti {n} puzzle {size}.", "someMulti": "Pronti, ma {n} puzzle potrebbero avere più soluzioni: riprova o riduci la dimensione."};</script>
+<script src="../../../assets/ngtools.js"></script>
+<footer><div class="wrap"><div><strong>HOLLIE LAB</strong><p>Piccolo studio indipendente di giochi per Android.</p></div>
+<div class="fr"><a href="mailto:giupuc75@gmail.com">giupuc75@gmail.com</a><a class="fdc" href="https://discord.gg/BsyJnebWuq" rel="noopener" target="_blank"><svg class="dci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5.2l-4.3 3.4A.9.9 0 0 1 8 20.7V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm4 5.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg>Community su Discord</a><a href="../../gift/#premium">Come ritirare il gioco in regalo</a><p class="muted">© 2026 Hollie Lab</p></div></div></footer>
+<script src="../../../assets/app.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4b64a333c482404bbeefd62850bbcda6"}'></script></body></html>
