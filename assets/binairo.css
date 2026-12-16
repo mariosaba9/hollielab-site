@@ -1,0 +1,14 @@
+/* Risolutore Binairo (assets/binairo.js) */
+.bn-host{margin:14px 0;overflow-x:auto;padding-bottom:4px}
+.bn-board{display:grid;grid-template-columns:repeat(var(--w),var(--cell));grid-auto-rows:var(--cell);gap:3px;width:max-content;margin:0 auto;user-select:none;-webkit-user-select:none}
+.bn-c{display:flex;align-items:center;justify-content:center;padding:0;font:800 calc(var(--cell)*.5)/1 system-ui;color:#fff;border:0;border-radius:6px;background:rgba(255,255,255,.07);cursor:pointer;transition:background .15s;touch-action:manipulation}
+.bn-c:hover{background:rgba(255,255,255,.14)}
+.bn-c.v0{background:rgba(70,160,190,.45)}
+.bn-c.v1{background:rgba(190,120,60,.5)}
+.bn-c.s{opacity:.8;box-shadow:inset 0 0 0 2px rgba(200,255,0,.7)}
+.bn-c.s.v0{background:rgba(70,160,190,.3)}
+.bn-c.s.v1{background:rgba(190,120,60,.3)}
+.bn-stats{margin:6px 0 0;font-size:14px}.bn-hint{margin:8px 0 0}
+.bn-size{max-width:360px;grid-template-columns:1fr 1fr}
+.bn-list{margin:0 0 6px 22px;padding:0;color:#d6d6e0;line-height:1.65;max-width:760px}.bn-list li{margin:6px 0}
+.bn-h2{margin-top:34px}
