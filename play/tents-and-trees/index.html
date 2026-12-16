@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Tents and Trees: free online puzzle, a new one every day · Hollie Lab</title>
+<meta name="description" content="Play Tents and Trees online, free and with no sign-up: a new puzzle every day, a 30-day archive, plus the rules and tips to solve it.">
+<meta name="theme-color" content="#f5f6fb">
+<meta property="og:title" content="Daily Tents and Trees: free online puzzle, a new one every day · Hollie Lab"><meta property="og:description" content="Play Tents and Trees online, free and with no sign-up: a new puzzle every day, a 30-day archive, plus the rules and tips to solve it.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://unico-game.com/play/tents-and-trees/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://unico-game.com/img/og/pitchwood.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://unico-game.com/play/tents-and-trees/">
+<link rel="alternate" hreflang="en" href="https://unico-game.com/play/tents-and-trees/">
+<link rel="alternate" hreflang="it" href="https://unico-game.com/it/play/tents-and-trees/">
+<link rel="alternate" hreflang="x-default" href="https://unico-game.com/play/tents-and-trees/">
+<link rel="icon" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free? Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "It is free and you play right away, no sign-up. Your progress is saved on this device, in your browser."}}, {"@type": "Question", "name": "When does the daily puzzle change?", "acceptedAnswer": {"@type": "Answer", "text": "At midnight, your local time. The puzzles of the last 30 days stay playable in the archive."}}, {"@type": "Question", "name": "How do I play on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Tap a cell to put a tent on it; use the Grass button to mark empty cells. Drag your finger to mark several at once."}}, {"@type": "Question", "name": "Does every puzzle have a single solution?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and you find it by logic. If you are stuck, there is the guide with tips and the free solver to show you where to go next."}}]}</script>
+</head><body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header class="nav"><div class="nav-l"><a class="goback" id="goback" href="../" aria-label="Indietro / Back" title="Indietro / Back"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="logo" href="../../" aria-label="Hollie Lab"><img src="../../img/hollielab_logo.webp" width="42" height="42" alt="" style="display:block;border-radius:12px"></a></div>
+<nav><a class="nav-play" href="../../play/">Play online</a><a href="../../#giochi">Games</a><a href="../../strumenti/">Tools</a><a href="../../gift/">Premium gift</a><a href="../../#valori">How we work</a><a href="../../#contatti">Contact</a>
+<a class="dc-nav" href="https://discord.gg/BsyJnebWuq" rel="noopener" target="_blank" aria-label="Discord"><svg class="dci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5.2l-4.3 3.4A.9.9 0 0 1 8 20.7V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm4 5.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg><span>Discord</span></a>
+<a class="lang" id="lang" href="../../it/play/tents-and-trees/" hreflang="it" lang="it" data-to="it">Italiano</a></nav></header>
+
+<main>
+<section class="ng-s"><div class="wrap">
+<p class="eyebrow">Play online · free</p>
+<h1 class="sec">Daily Tents and Trees online</h1>
+<p class="muted ng-intro">Put a tent next to every tree, without two tents ever touching. A new puzzle every day, the same for everyone.</p>
+<div id="tt" class="ng">
+<div class="ng-head"><div><h2 id="tt-title">Daily puzzle</h2><p id="tt-sub" class="muted"></p></div>
+<div class="ng-meta"><span id="tt-streak"></span><span id="tt-time" class="ng-time" aria-label="Time">0:00</span></div></div>
+<div class="ng-tools" role="toolbar">
+<button type="button" id="tt-tent" class="ng-b on" aria-pressed="true"><i><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.2 22.2 20.6H1.8z" fill="#ff8a1f"/><path d="M12 10.6 16.4 20.6H7.6z" fill="#6f3500"/></svg></i>Tent</button>
+<button type="button" id="tt-grass" class="ng-b" aria-pressed="false"><i class="tp-dot"></i>Grass</button>
+<button type="button" id="tt-undo" class="ng-b" disabled><i>↶</i>Undo</button>
+<button type="button" id="tt-reset" class="ng-b"><i>⟲</i>Restart</button></div>
+<div id="tt-board" class="ng-board"></div>
+<noscript><p class="center">You need JavaScript enabled in your browser to play.</p></noscript>
+<p class="muted ng-tip">On a computer: left click puts a tent, right click marks grass. Stuck? Try the <a href="../../free-tools/tents-and-trees-solver/">free solver</a> or read the <a href="../../guides/how-to-play-tents-and-trees/">guide</a>.</p>
+<div id="tt-win" class="ng-win" hidden></div>
+</div>
+<h2 class="ng-h">Previous days</h2>
+<div id="tt-archive" class="ng-list"></div>
+<h2 class="ng-h">New here? 5×5 warm-up grids</h2>
+<div id="tt-warm" class="ng-list"></div>
+</div></section>
+
+<section id="regole"><div class="wrap"><h2 class="sec">How to play Tents and Trees</h2>
+<div class="vals"><div class="val reveal"><i>01</i><h3>One tent for every tree</h3><p>Every tree gets its own tent, placed right above, below, left or right of it. Diagonal does not count.</p></div><div class="val reveal"><i>02</i><h3>Tents never touch</h3><p>Two tents can never be neighbours, not even diagonally: there is always at least one cell between them.</p></div><div class="val reveal"><i>03</i><h3>Numbers count the tents</h3><p>The number next to a row or above a column tells how many tents are in it. When it is right, it fades.</p></div><div class="val reveal"><i>04</i><h3>Logic only, never guessing</h3><p>Every puzzle has one solution and can be solved by reasoning: you never have to guess.</p></div></div>
+<h3 class="ng-h">Three tips to get started</h3>
+<ul class="ng-tips"><li>Cells that touch no tree cannot hold a tent: mark them as grass.</li><li>A tree with only one free neighbour already has its tent there. And a row with a “0” is all grass.</li><li>When a row or column has all its tents, mark the rest as grass: it opens up the next step.</li></ul></div></section>
+
+<section><div class="wrap"><div class="ng-app reveal" style="--c:#3fbf6a">
+<img src="../../img/icon_pitchwood.webp" alt="Pitchwood: Tents &amp; Trees" width="96" height="96" loading="lazy">
+<div><h2>Enjoyed it? Pitchwood has many more levels</h2>
+<p>Pitchwood: Tents &amp; Trees is the full Android game: same rules, plenty of levels and a natural place to bring back to life.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.pucalabs.pitchwood&utm_source=hollielab_site&utm_medium=web&utm_campaign=play_tents" rel="noopener">Download free on Google Play</a>
+<a class="btn" href="../../pitchwood/">About the game</a></div></div></div></div></section>
+
+<section id="domande"><div class="wrap"><h2 class="sec">Frequently asked questions</h2>
+<div class="vals"><div class="val reveal"><h3>Is it free? Do I need an account?</h3><p>It is free and you play right away, no sign-up. Your progress is saved on this device, in your browser.</p></div><div class="val reveal"><h3>When does the daily puzzle change?</h3><p>At midnight, your local time. The puzzles of the last 30 days stay playable in the archive.</p></div><div class="val reveal"><h3>How do I play on a phone?</h3><p>Tap a cell to put a tent on it; use the Grass button to mark empty cells. Drag your finger to mark several at once.</p></div><div class="val reveal"><h3>Does every puzzle have a single solution?</h3><p>Yes, and you find it by logic. If you are stuck, there is the guide with tips and the free solver to show you where to go next.</p></div></div></div></section>
+</main>
+<script>window.TT_T={"today": "Daily puzzle #{n}", "day": "Puzzle #{n}", "todayShort": "Today", "warm": "Warm-up 5×5", "warmN": "Grid {n}", "grid": "{n} by {n} grid", "confirm": "Restart this puzzle from scratch?", "solved": "Solved!", "winTitle": "Every tree has its tent", "time": "Time {t}", "streak": "{n}-day streak", "share": "Share your result", "copied": "Copied!", "shareTxt": "Daily Tents and Trees #{n} solved in {t}.", "shareWarm": "5×5 Tents and Trees solved in {t}.", "app": "More levels on Google Play", "tomorrow": "A new puzzle is waiting for you tomorrow. Meanwhile, play the previous days below.", "more": "Pick another puzzle below.", "play": "https://play.google.com/store/apps/details?id=com.pucalabs.pitchwood&utm_source=hollielab_site&utm_medium=web&utm_campaign=play_tents"};</script>
+<script src="../../assets/tents-data.js"></script><script src="../../assets/tentsplay.js"></script>
+<footer><div class="wrap"><div><strong>HOLLIE LAB</strong><p>A small independent studio making Android games.</p></div>
+<div class="fr"><a href="mailto:giupuc75@gmail.com">giupuc75@gmail.com</a><a class="fdc" href="https://discord.gg/BsyJnebWuq" rel="noopener" target="_blank"><svg class="dci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5.2l-4.3 3.4A.9.9 0 0 1 8 20.7V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm4 5.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg>Discord community</a><a href="../../gift/#premium">How to claim your gift game</a><a href="../../privacy/">Privacy policy</a><p class="muted">© 2026 Hollie Lab</p></div></div></footer>
+<script src="../../assets/app.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4b64a333c482404bbeefd62850bbcda6"}'></script></body></html>

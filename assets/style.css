@@ -317,3 +317,21 @@ footer .fr a:hover,.fdc:hover{color:var(--ac)}
 .pl-body p{margin:0 0 18px;color:var(--tx2);font-size:16.5px}
 .pl-body .cta{display:flex;gap:10px;flex-wrap:wrap}
 @media (max-width:820px){.pl{padding-top:12px}.pl-game{flex-direction:column;text-align:center;padding:24px 20px;gap:20px}.pl-art{width:min(270px,78%)}.pl-body .cta{justify-content:center}}
+
+/* Tents and Trees giocabile (16/12/2026): riusa le classi .ng-* del Nonogram */
+.tp-n{font-size:calc(var(--cell)*.5)}
+.ng-tc.over,.ng-lc.over{color:#e8265f;opacity:1}
+.tp-cells{background:#f4f8ef}
+.tp-c{display:flex;align-items:center;justify-content:center;padding:11%}
+.tp-c svg{display:block;width:100%;height:100%;pointer-events:none}
+.tp-c.tree{background:rgba(63,191,106,.16);cursor:default}
+.tp-c.tent{background:rgba(255,160,60,.14)}
+.tp-c.tent svg{animation:ttpop .22s cubic-bezier(.2,.9,.3,1.4)}
+.tp-c.grass:after{content:"";width:24%;height:24%;border-radius:50%;background:#9ec47e}
+.tp-c.bad{background:rgba(232,38,95,.2);box-shadow:inset 0 0 0 2px rgba(232,38,95,.7)}
+.tp-dot{width:10px;height:10px;border-radius:50%;background:#9ec47e;display:inline-block}
+.ng-board.won .tp-c.tent svg{animation:ttcheer .7s ease both}
+.ng-board.won .tp-c.bad{background:rgba(255,160,60,.14);box-shadow:none}
+@keyframes ttpop{from{transform:scale(.3)}to{transform:scale(1)}}
+@keyframes ttcheer{0%{transform:scale(1)}40%{transform:scale(1.28) rotate(-6deg)}100%{transform:scale(1)}}
+.pl-c.pl-tree{fill:#e3f3e6;stroke:#b9dfc2}
