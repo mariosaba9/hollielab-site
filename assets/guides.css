@@ -9,6 +9,7 @@
 .gd-c{flex:0 0 auto;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font:800 14px system-ui;background:var(--s2);color:var(--tx2)}
 .gd-f{background:var(--lime,#c8ff00);color:#12121c}.gd-x{color:#c8173f}
 .gd-z{background:rgba(10,150,189,.22)}.gd-o{background:rgba(255,140,40,.26)}
+.gd-t{background:rgba(63,191,106,.3)}.gd-a{background:rgba(255,140,40,.3)}
 .gd-c.new{box-shadow:0 0 0 2px var(--ac,#3d8600)}
 .gd-arrow{color:var(--mu);padding-left:11px;line-height:1}
 .gd-h3{margin:34px 0 8px;font-size:22px}
