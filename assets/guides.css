@@ -1,15 +1,15 @@
 /* Guide ai puzzle (guides_tool.py) */
 .gd-lead{max-width:760px}.gd-note{max-width:760px;font-size:14.5px}
 .gd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;margin:6px 0 10px}
-.gd-box{padding:20px;border-radius:18px;border:1px solid var(--line,#2a2a38);background:rgba(255,255,255,.04);min-width:0;overflow-x:auto}
-.gd-box h3{margin:0 0 8px;font-size:19px}.gd-box p{margin:0 0 14px;color:var(--mu,#a8a8b8)}
+.gd-box{padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--s1);box-shadow:var(--sh1);min-width:0;overflow-x:auto}
+.gd-box h3{margin:0 0 8px;font-size:19px}.gd-box p{margin:0 0 14px;color:var(--mu)}
 .gd{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.gd figcaption{font-size:13px;color:var(--mu,#a8a8b8);font-weight:700}
+.gd figcaption{font-size:13px;color:var(--mu);font-weight:700}
 .gd-row{display:flex;gap:3px;flex-wrap:nowrap}
-.gd-c{flex:0 0 auto;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font:800 14px system-ui;background:rgba(255,255,255,.07);color:#e8e8f0}
-.gd-f{background:var(--lime,#c8ff00)}.gd-x{color:#ff8aa0}
-.gd-z{background:rgba(53,201,224,.28)}.gd-o{background:rgba(255,160,60,.3)}
-.gd-c.new{box-shadow:0 0 0 2px var(--lime,#c8ff00)}
-.gd-arrow{color:var(--mu,#a8a8b8);padding-left:11px;line-height:1}
+.gd-c{flex:0 0 auto;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font:800 14px system-ui;background:var(--s2);color:var(--tx2)}
+.gd-f{background:var(--lime,#c8ff00);color:#12121c}.gd-x{color:#c8173f}
+.gd-z{background:rgba(10,150,189,.22)}.gd-o{background:rgba(255,140,40,.26)}
+.gd-c.new{box-shadow:0 0 0 2px var(--ac,#3d8600)}
+.gd-arrow{color:var(--mu);padding-left:11px;line-height:1}
 .gd-h3{margin:34px 0 8px;font-size:22px}
 @media (max-width:420px){.gd-c{width:22px;height:22px;font-size:12px}.gd-grid{grid-template-columns:minmax(0,1fr)}.gd-box{padding:16px}}
