@@ -1,7 +1,7 @@
 /* Risolutore di Tents and Trees (tende e alberi) - Hollie Lab, 16/12/2026.
    Tutto gira nel browser. Regole: ogni albero ha UNA tenda in una cella adiacente in orizzontale o verticale (e ogni tenda
    appartiene a un solo albero); due tende non si toccano mai, nemmeno in diagonale; i numeri a lato dicono quante tende
-   ci sono in ogni riga e colonna. Il solutore e' puro e testabile in Node: `node prova_tents.js stress` (in MASTER\sito_pucalabs). */
+   ci sono in ogni riga e colonna. Il solutore e' puro e testabile in Node: `node prova_tents.js stress` (nella cartella del sito). */
 (function () {
   'use strict';
 

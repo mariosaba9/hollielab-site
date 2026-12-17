@@ -1,7 +1,7 @@
 /* Risolutore di Binairo (Takuzu) - Hollie Lab, 16/12/2026. Tutto gira nel browser.
    Regole: ogni casella e' 0 o 1; mai tre uguali di fila (in riga o colonna); ogni riga e colonna ha tanti 0 quanti 1;
    non ci sono due righe uguali ne' due colonne uguali. Il solutore e' puro e testabile in Node: `node prova_binairo.js stress`
-   (in MASTER\sito_pucalabs). Celle: -1 vuota, 0, 1. */
+   (nella cartella del sito). Celle: -1 vuota, 0, 1. */
 (function () {
   'use strict';
 
