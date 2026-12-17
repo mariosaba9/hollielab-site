@@ -6,6 +6,11 @@
     "ads_min_gap_s": 60
   },
   "apps": {
+    "com.pucalabs.coldcase": {
+      "ads_first_win": 1,
+      "ads_every_wins": 2,
+      "ads_min_gap_s": 60
+    },
     "com.pucalabs.splishmix": {
       "ads_first_win": 4,
       "ads_every_wins": 3,
