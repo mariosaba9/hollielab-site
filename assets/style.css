@@ -581,3 +581,13 @@ footer .wrap{max-width:1500px;padding:0 22px}
 .info .evo{top:-12px;right:14px;left:auto}
 .side-l h4:first-child{margin-top:26px}
 .bn-t{font-size:clamp(40px,5vw,72px)}
+.info .ic.big .evo{top:-12px;right:14px;left:auto;font-size:12px;padding:4px 8px}
+/* telefono (18/12/2026): due colonne di giochi come su itch.io, scheda con le informazioni subito dopo il pulsante, tocchi più comodi */
+@media (max-width:640px){
+.cells{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.cells.wide3{grid-template-columns:1fr}
+.ct h3{font-size:14px}.ct .d{-webkit-line-clamp:2;font-size:12.5px}.tgs{font-size:11.5px}
+.pr{font-size:11px;padding:3px 7px}.cell .evo{font-size:10px;top:5px;left:5px;padding:3px 6px}
+footer .fr a{display:inline-block;padding:6px 0}.btn-o{padding:8px 12px}
+.sh2 h2{font-size:20px}.gp-media.dark .vid video{max-height:min(520px,60vh)}}
+@media (max-width:900px){.gp-wrap{display:flex;flex-direction:column;gap:0}.gp-main{display:contents}
+.gp-head{order:1}.gp-media{order:2}.gp-main>.buy{order:3}.gp-side{order:4;margin-bottom:16px}.gp-main>.panel:not(.buy){order:5}.gp-wrap.one{display:block}}
