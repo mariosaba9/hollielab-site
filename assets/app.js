@@ -21,35 +21,6 @@ if(lb){
   }
 }
 
-/* sfondo: numeri che fluttuano */
-var cv=document.getElementById('bg');
-if(cv&&!reduce){
-  var cx=cv.getContext('2d'),W,H,items=[],cols=['#c8ff00','#ff2d55','#35e0ff','#ffb02e'];
-  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;var n=Math.round(W*H/38000);items=[];
-    for(var i=0;i<n;i++)items.push({x:Math.random()*W,y:Math.random()*H,v:.15+Math.random()*.45,s:14+Math.random()*34,t:String(1+Math.floor(Math.random()*Math.random()*99)),c:cols[i%4],a:.05+Math.random()*.1})}
-  size();addEventListener('resize',size);
-  (function loop(){cx.clearRect(0,0,W,H);
-    items.forEach(function(o){o.y-=o.v;if(o.y<-50){o.y=H+50;o.x=Math.random()*W}
-      cx.globalAlpha=o.a;cx.fillStyle=o.c;cx.font='900 '+o.s+'px "Arial Black",system-ui';cx.fillText(o.t,o.x,o.y)});
-    requestAnimationFrame(loop)})();
-}
-
-/* comparsa allo scorrimento */
-var rv=document.querySelectorAll('.reveal');
-if('IntersectionObserver' in window&&!reduce){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-  rv.forEach(function(el){io.observe(el)});
-}else rv.forEach(function(el){el.classList.add('in')});
-
-/* inclinazione schede */
-if(!reduce&&matchMedia('(hover:hover)').matches){
-  document.querySelectorAll('.tilt').forEach(function(c){
-    c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-      c.style.transform='perspective(800px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) translateY(-4px)'});
-    c.addEventListener('mouseleave',function(){c.style.transform=''});
-  });
-}
-
 /* frecce di scorrimento sulle file di immagini */
 var arrows=[];
 document.querySelectorAll('.reel').forEach(function(r){
@@ -92,32 +63,8 @@ if(pk&&out){
   }
 }
 })();
-/* vetrina a rotazione tra i prodotti live */
-(function(){
-var sp=document.getElementById('vetrina');if(!sp)return;
-var tabs=[].slice.call(sp.querySelectorAll('.stab')),sl=[].slice.call(sp.querySelectorAll('.slide'));
-if(sl.length<2){sp.classList.add('still');return}
-var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,DUR=reduce?9000:7000,cur=0,tm=null;
-sp.style.setProperty('--dur',DUR+'ms');
-function go(i){cur=(i+sl.length)%sl.length;
-  sl.forEach(function(s,k){var on=k===cur;s.classList.toggle('on',on);s.setAttribute('aria-hidden',on?'false':'true')});
-  tabs.forEach(function(b,k){b.classList.remove('on');if(k===cur){void b.offsetWidth;b.classList.add('on')}});
-  sched()}
-var nn=sl.filter(function(s){return !s.hasAttribute('data-rare')}).length;
-// data-rare="30": in media 1 anta rara ogni 30 ante normali (utente 12/12/2026)
-function next(){var n=cur;for(var k=0;k<sl.length;k++){n=(n+1)%sl.length;var r=+sl[n].getAttribute('data-rare')||0;if(!r||Math.random()<Math.min(1,nn/r))return n}return cur}
-function sched(){clearTimeout(tm);tm=setTimeout(function(){go(next())},DUR)}
-tabs.forEach(function(b,k){b.addEventListener('click',function(){go(k)})});
-function pause(){clearTimeout(tm);sp.classList.add('paused')}
-function resume(){sp.classList.remove('paused');sched();var b=tabs[cur];b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
-sp.addEventListener('mouseenter',pause);sp.addEventListener('mouseleave',resume);
-sp.addEventListener('focusin',pause);sp.addEventListener('focusout',resume);
-var sx=0;sp.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;pause()},{passive:true});
-sp.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));else resume()},{passive:true});
-if('IntersectionObserver' in window)new IntersectionObserver(function(es){es[0].isIntersecting?resume():pause()},{threshold:.2}).observe(sp);
-else sched();
-})();
-/* sezioni a tema: un tema alla volta; l'indirizzo #t-<tema> ricorda la scelta (anche tornando da una scheda) */
+
+/* sezioni a tema (pagina Strumenti): un tema alla volta; l'indirizzo #t-<tema> ricorda la scelta */
 (function(){
 document.querySelectorAll('.themes').forEach(function(box){
   var tabs=[].slice.call(box.querySelectorAll('.ttab')),pans=[].slice.call(box.querySelectorAll('.tpanel'));
@@ -132,6 +79,38 @@ document.querySelectorAll('.themes').forEach(function(box){
   addEventListener('hashchange',fromHash);
 });
 })();
+
+/* home in stile itch.io: barra laterale con i filtri (tema, stato) + ricerca nella barra in alto.
+   Senza JavaScript si vedono tutti i giochi. #t-<tema> e #s-<stato> ricordano il filtro. */
+(function(){
+var grid=document.getElementById('allgames');if(!grid)return;
+var cells=[].slice.call(grid.children),flt=[].slice.call(document.querySelectorAll('.flt')),
+    q=document.getElementById('q'),nomatch=document.getElementById('nomatch'),cnt=document.getElementById('gcount'),
+    sel='all',txt='';
+function norm(s){return(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function apply(){var n=0;
+  cells.forEach(function(c){var ok=true;
+    if(sel.indexOf('t:')===0)ok=c.getAttribute('data-t')===sel.slice(2);
+    else if(sel.indexOf('s:')===0)ok=c.getAttribute('data-s')===sel.slice(2);
+    if(ok&&txt)ok=txt.split(' ').every(function(w){return !w||c.getAttribute('data-q').indexOf(w)>-1});
+    c.hidden=!ok;if(ok)n++});
+  flt.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-f')===sel)});
+  if(cnt)cnt.textContent=n;if(nomatch)nomatch.hidden=n>0}
+function setSel(v,scroll){sel=v;apply();if(scroll){var t=document.getElementById('giochi');if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
+flt.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var f=a.getAttribute('data-f');
+  history.replaceState(null,'',f==='all'?location.pathname+location.search:'#'+f.replace(':','-'));setSel(f,true)})});
+function fromHash(){var h=location.hash.slice(1),m=/^([ts])-(.+)$/.exec(h);
+  if(m&&flt.some(function(a){return a.getAttribute('data-f')===m[1]+':'+m[2]})){sel=m[1]+':'+m[2];apply();return true}return false}
+if(q){
+  q.addEventListener('input',function(){txt=norm(q.value).trim();apply()});
+  if(q.form)q.form.addEventListener('submit',function(e){e.preventDefault();txt=norm(q.value).trim();apply();var t=document.getElementById('giochi');if(t)t.scrollIntoView()});
+  var m=/[?&]q=([^&]*)/.exec(location.search);
+  if(m){try{q.value=decodeURIComponent(m[1].replace(/\+/g,' '))}catch(e){}txt=norm(q.value).trim();apply();setTimeout(function(){var t=document.getElementById('giochi');if(t)t.scrollIntoView()},60)}
+}
+if(!fromHash())apply();
+addEventListener('hashchange',function(){if(!fromHash()){sel='all';apply()}});
+})();
+
 /* freccia indietro: se si viene da una pagina del sito, torna li'; altrimenti segue il link */
 (function(){
 var b=document.getElementById('goback');if(!b)return;
