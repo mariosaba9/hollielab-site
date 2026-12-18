@@ -21,6 +21,10 @@ if(lb){
   }
 }
 
+/* ricerca: sul telefono il suggerimento è più corto, così sta tutto nel campo */
+var qs=document.getElementById('q');
+if(qs&&qs.getAttribute('data-short')&&matchMedia('(max-width:640px)').matches)qs.placeholder=qs.getAttribute('data-short');
+
 /* frecce di scorrimento sulle file di immagini */
 var arrows=[];
 document.querySelectorAll('.reel').forEach(function(r){

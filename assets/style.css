@@ -582,6 +582,8 @@ footer .wrap{max-width:1500px;padding:0 22px}
 .side-l h4:first-child{margin-top:26px}
 .bn-t{font-size:clamp(40px,5vw,72px)}
 .info .ic.big .evo{top:-12px;right:14px;left:auto;font-size:12px;padding:4px 8px}
+/* telefono: campo di ricerca più largo (Discord resta nel piè di pagina e nel menu laterale) */
+@media (max-width:640px){.top-in{gap:8px;padding:6px 8px}.nav-l{gap:6px}.tn{margin-left:0;gap:0}.tn a.dc-nav{display:none}.tn a.lang{margin-left:0;padding:6px 9px}.srch{flex:1 1 0;min-width:0;max-width:none}.srch input{font-size:16px;padding:0 34px 0 10px}.srch .si{right:9px}}
 /* telefono (18/12/2026): due colonne di giochi come su itch.io, scheda con le informazioni subito dopo il pulsante, tocchi più comodi */
 @media (max-width:640px){
 .cells{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.cells.wide3{grid-template-columns:1fr}
