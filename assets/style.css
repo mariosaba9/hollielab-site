@@ -592,4 +592,5 @@ footer .wrap{max-width:1500px;padding:0 22px}
 footer .fr a{display:inline-block;padding:6px 0}.btn-o{padding:8px 12px}
 .sh2 h2{font-size:20px}.gp-media.dark .vid video{max-height:min(520px,60vh)}}
 @media (max-width:900px){.gp-wrap{display:flex;flex-direction:column;gap:0}.gp-main{display:contents}
+.gp-wrap>*,.gp-main>*{min-width:0;max-width:100%}.gp-main>.panel{overflow:hidden}
 .gp-head{order:1}.gp-media{order:2}.gp-main>.buy{order:3}.gp-side{order:4;margin-bottom:16px}.gp-main>.panel:not(.buy){order:5}.gp-wrap.one{display:block}}
