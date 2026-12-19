@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Slitherlink online: daily loop puzzle · Hollie Lab</title>
+<meta name="description" content="Play Slitherlink online, free and with no sign-up: a new daily loop puzzle every day, a 30-day archive, plus the rules and tips to solve it.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Free Slitherlink online: daily loop puzzle · Hollie Lab"><meta property="og:description" content="Play Slitherlink online, free and with no sign-up: a new daily loop puzzle every day, a 30-day archive, plus the rules and tips to solve it.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://unico-game.com/play/slitherlink/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://unico-game.com/img/og/hollie-lab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://unico-game.com/play/slitherlink/">
+<link rel="alternate" hreflang="en" href="https://unico-game.com/play/slitherlink/">
+<link rel="alternate" hreflang="it" href="https://unico-game.com/it/play/slitherlink/">
+<link rel="alternate" hreflang="x-default" href="https://unico-game.com/play/slitherlink/">
+<link rel="icon" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free? Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "It is free and you play right away, no sign-up. Your progress is saved on this device, in your browser."}}, {"@type": "Question", "name": "When does the daily puzzle change?", "acceptedAnswer": {"@type": "Answer", "text": "At midnight, your local time. The puzzles of the last 30 days stay playable in the archive."}}, {"@type": "Question", "name": "How do I play on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the side between two dots: the first tap draws the line, the second puts an X (the loop does not go here), the third clears it. You do not have to hit the line exactly: the side closest to your finger counts. On a computer, a right click puts or removes the X."}}, {"@type": "Question", "name": "Are Slitherlink and Fences the same game?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: it is the same puzzle, also found under names such as Fences or Loop the Loop. The rules are identical."}}, {"@type": "Question", "name": "Does every puzzle have a single solution?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and you find it by logic, with no guessing. If you are stuck, read the guide with the tips."}}]}</script>
+</head><body>
+<header class="top"><div class="top-in"><div class="nav-l"><a class="goback" id="goback" href="../" aria-label="Indietro / Back" title="Indietro / Back"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="logo" href="../../" aria-label="Hollie Lab"><img src="../../img/hollielab_logo.webp" width="34" height="34" alt="" style="display:block;border-radius:9px"><b>Hollie Lab</b></a></div>
+<form class="srch" action="../../" method="get" role="search"><input type="search" id="q" name="q" placeholder="Search games, tools, guides…" data-short="Search games…" aria-label="Search" autocomplete="off" enterkeyhint="search"><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></form>
+<nav class="tn"><a href="../../#giochi">Games</a><a class="nav-play" href="../../play/">Play online</a><a href="../../strumenti/">Tools</a>
+<a class="dc-nav" href="https://discord.gg/BsyJnebWuq" rel="noopener" target="_blank" aria-label="Discord"><svg class="dci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5.2l-4.3 3.4A.9.9 0 0 1 8 20.7V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm4 5.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg><span>Discord</span></a>
+<a class="lang" id="lang" href="../../it/play/slitherlink/" hreflang="it" lang="it" data-to="it">Italiano</a></nav></div></header>
+
+<main>
+<section class="ng-s"><div class="wrap">
+<p class="eyebrow">Play online · free</p>
+<h1 class="sec">Daily Slitherlink online</h1>
+<p class="muted ng-intro">Join the dots into one single closed loop that matches the numbers in the squares. A new puzzle every day, the same for everyone.</p>
+<div id="sl" class="ng">
+<div class="ng-head"><div><h2 id="sl-title">Daily puzzle</h2><p id="sl-sub" class="muted"></p></div>
+<div class="ng-meta"><span id="sl-streak"></span><span id="sl-time" class="ng-time" aria-label="Time">0:00</span></div></div>
+<div class="ng-tools" role="toolbar">
+<button type="button" id="sl-undo" class="ng-b" disabled><i>↶</i>Undo</button>
+<button type="button" id="sl-reset" class="ng-b"><i>⟲</i>Restart</button></div>
+<div id="sl-board" class="ng-board sl-board"></div>
+<noscript><p class="center">You need JavaScript enabled in your browser to play.</p></noscript>
+<p class="muted ng-tip">Tap a side: line, then X, then empty (right click: X). Stuck? Read the <a href="../../guides/how-to-play-slitherlink/">guide</a>.</p>
+<div id="sl-win" class="ng-win" hidden></div>
+</div>
+<h2 class="ng-h">Previous days</h2>
+<div id="sl-archive" class="ng-list"></div>
+<h2 class="ng-h">New here? 5×5 warm-up grids</h2>
+<div id="sl-warm" class="ng-list"></div>
+</div></section>
+
+<section id="regole"><div class="wrap"><h2 class="sec">How to play Slitherlink</h2>
+<div class="vals"><div class="val reveal"><i>01</i><h3>Join the dots</h3><p>Draw horizontal or vertical lines between neighbouring dots. There are no diagonals.</p></div><div class="val reveal"><i>02</i><h3>Numbers count the sides</h3><p>A number from 0 to 3 inside a square tells how many of its four sides belong to the loop. Squares with no number have no limit.</p></div><div class="val reveal"><i>03</i><h3>One single closed loop</h3><p>The lines make one single path that closes on itself: no loose ends, no branches, no crossings.</p></div><div class="val reveal"><i>04</i><h3>Logic only, never guessing</h3><p>Every puzzle has one solution and can be solved by reasoning: you never have to guess.</p></div></div>
+<h3 class="ng-h">Three tips to get started</h3>
+<ul class="ng-tips"><li>A 0 has no sides at all: mark an X on all four right away. A 3 in a corner, on the other hand, always has both outer lines.</li><li>Every dot has zero or two lines. If a dot already has two, the rest are X; if it has one and only one free way out, the line goes on there.</li><li>Mark the sides you know are not needed with an X: they help more than lines, because they unlock the neighbouring numbers and dots.</li></ul></div></section>
+
+<section id="domande"><div class="wrap"><h2 class="sec">Frequently asked questions</h2>
+<div class="vals"><div class="val reveal"><h3>Is it free? Do I need an account?</h3><p>It is free and you play right away, no sign-up. Your progress is saved on this device, in your browser.</p></div><div class="val reveal"><h3>When does the daily puzzle change?</h3><p>At midnight, your local time. The puzzles of the last 30 days stay playable in the archive.</p></div><div class="val reveal"><h3>How do I play on a phone?</h3><p>Tap the side between two dots: the first tap draws the line, the second puts an X (the loop does not go here), the third clears it. You do not have to hit the line exactly: the side closest to your finger counts. On a computer, a right click puts or removes the X.</p></div><div class="val reveal"><h3>Are Slitherlink and Fences the same game?</h3><p>Yes: it is the same puzzle, also found under names such as Fences or Loop the Loop. The rules are identical.</p></div><div class="val reveal"><h3>Does every puzzle have a single solution?</h3><p>Yes, and you find it by logic, with no guessing. If you are stuck, read the guide with the tips.</p></div></div></div></section>
+<section><div class="wrap"><div class="ng-app reveal" style="--c:#3f7a3a">
+<img src="../../img/icon_train-dots.webp" alt="Slitherlink: Train Dots" width="96" height="96" loading="lazy">
+<div><h2>Enjoyed it? Train Dots has many more levels</h2>
+<p>Slitherlink: Train Dots is the full Android game: same rules, plenty of levels and a little train running along your loop.</p>
+<div class="cta"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.pucalabs.traindots&utm_source=hollielab_site&utm_medium=web&utm_campaign=play_slitherlink" rel="noopener">Download free on Google Play</a>
+<a class="btn" href="../../train-dots/">About the game</a></div></div></div></div></section>
+</main>
+<script>window.SL_T={"today": "Daily puzzle #{n}", "day": "Puzzle #{n}", "todayShort": "Today", "warm": "Warm-up 5×5", "warmN": "Grid {n}", "grid": "{n} by {n} Slitherlink grid", "confirm": "Restart this puzzle from scratch?", "solved": "Solved!", "winTitle": "The loop is closed", "time": "Time {t}", "streak": "{n}-day streak", "share": "Share your result", "copied": "Copied!", "shareTxt": "Daily Slitherlink #{n} ({s}) solved in {t}.", "shareWarm": "Slitherlink {s} solved in {t}.", "tomorrow": "A new puzzle is waiting for you tomorrow. Meanwhile, play the previous days below.", "more": "Pick another puzzle below."};</script>
+<script src="../../assets/slitherlink-data.js"></script><script src="../../assets/slitherlinkplay.js"></script>
+<footer><div class="wrap"><div><strong>HOLLIE LAB</strong><p>A small independent studio making Android games.</p></div>
+<div class="fr"><a href="mailto:giupuc75@gmail.com">giupuc75@gmail.com</a><a href="../../#giochi">All games</a><a href="../../play/">Play online</a><a href="../../strumenti/">Tools</a><a class="fdc" href="https://discord.gg/BsyJnebWuq" rel="noopener" target="_blank"><svg class="dci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5.2l-4.3 3.4A.9.9 0 0 1 8 20.7V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm4 5.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg>Discord community</a><a href="../../privacy/">Privacy policy</a><p class="muted">© 2026 Hollie Lab</p></div></div></footer>
+<script src="../../assets/app.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4b64a333c482404bbeefd62850bbcda6"}'></script></body></html>
