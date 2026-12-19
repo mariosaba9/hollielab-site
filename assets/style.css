@@ -402,6 +402,26 @@ body>*:not(#nt-sheet){display:none!important}
 .ng-par{margin:6px 0 10px;font-weight:700;color:var(--mu)}
 .ng-par.hit{color:#1e9e5a}
 @media (prefers-reduced-motion:reduce){.sp-t{transition:none}}
+/* Arrow puzzle del giorno: frecce in un solo SVG, uscita breve (180 ms), scossone se bloccate */
+.ap-board{grid-template-columns:auto;padding:4px 0}
+.ap-svg{display:block;max-width:100%;height:auto;overflow:hidden;background:#eef1ea;border-radius:14px;box-shadow:0 0 0 2px #dfe5da;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.ap-dot{fill:#c3cbbd;pointer-events:none}
+.ap-ar{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.ap-hr{fill:transparent;stroke:none}
+.ap-ar:hover .ap-hr{fill:rgba(18,18,40,.06)}
+.ap-ar:focus-visible .ap-hr{stroke:#00a6d6;stroke-width:2.5}
+.ap-sh{fill:none;stroke:currentColor;stroke-linecap:round;pointer-events:none}
+.ap-hd{fill:currentColor;stroke:currentColor;stroke-linejoin:round;pointer-events:none}
+.ap-a0{color:#e0567a}.ap-a1{color:#2d6bd8}.ap-a2{color:#1e9e5a}.ap-a3{color:#e08a1a}.ap-a4{color:#8d4fd8}.ap-a5{color:#00a6d6}
+.ap-bad{color:#c8173f}
+.ap-blk .ap-hr{fill:rgba(200,23,63,.12);stroke:#c8173f;stroke-width:2;stroke-dasharray:5 4}
+.ap-shake{animation:ap-k .2s ease-in-out}
+@keyframes ap-k{0%,100%{transform:translate(0,0)}25%{transform:translate(calc(var(--kx) * -3px),calc(var(--ky) * -3px))}60%{transform:translate(calc(var(--kx) * 2px),calc(var(--ky) * 2px))}}
+.ng-board.won .ap-ar{cursor:default}
+.ng-board.won .ap-svg{background:#e2f5ea}
+.ap-stats{margin:10px 0 0;text-align:center;font-weight:700;color:var(--tx)}
+.ap-stats span{color:var(--mu);font-weight:600}
+@media (prefers-reduced-motion:reduce){.ap-shake{animation:none}.ap-ar{transition:none!important}}
 .pl-sl{fill:none;stroke:var(--g1);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .pl-dot{fill:var(--mu)}
 .pl-sln{font:800 20px system-ui;fill:var(--mu)}
@@ -631,3 +651,4 @@ footer .fr a{display:inline-block;padding:6px 0}.btn-o{padding:8px 12px}
 /* icona disegnata della scheda Slitherlink in /play/ (19/12/2026), al posto dell'immagine di un prodotto */
 .card .ic svg.sl-ic{width:80px;height:80px;border-radius:12px;display:block;background:#e6f6f0;box-shadow:0 0 0 1px rgba(18,18,40,.06)}
 .card .ic svg.sp-ic{width:80px;height:80px;border-radius:12px;display:block;background:#fde8ef;box-shadow:0 0 0 1px rgba(18,18,40,.06)}
+.card .ic svg.ap-ic{width:80px;height:80px;border-radius:12px;display:block;background:#e6f2ea;box-shadow:0 0 0 1px rgba(18,18,40,.06)}
