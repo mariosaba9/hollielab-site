@@ -169,14 +169,8 @@ section{padding:60px 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
 .reveal{opacity:1;transform:none}
 html{scroll-behavior:auto}}
-/* fumetto «Evolved» sull'icona (build.py: EVOLVED_LIVE) */
 .card .ic,.ic.big{position:relative}
 .ic.big{display:inline-block}
-.evo{position:absolute;top:-12px;right:-22px;z-index:3;transform:rotate(9deg);background:#ffe600;color:#16161d;border:3px solid #16161d;border-radius:16px;padding:5px 11px;font:800 14px/1 var(--fd);letter-spacing:.02em;box-shadow:3px 4px 0 rgba(0,0,0,.45);animation:evopop 2.6s ease-in-out infinite;pointer-events:none;white-space:nowrap}
-.evo:after{content:"";position:absolute;left:10px;bottom:-12px;width:14px;height:14px;background:#ffe600;border-right:3px solid #16161d;border-bottom:3px solid #16161d;transform:skewX(-20deg) rotate(35deg);border-radius:0 0 6px 0}
-.ic.big .evo{top:6px;right:-34px;font-size:18px;padding:7px 14px}
-@keyframes evopop{0%,100%{transform:rotate(9deg) scale(1)}50%{transform:rotate(5deg) scale(1.08)}}
-@media (prefers-reduced-motion:reduce){.evo{animation:none}}
 
 /* Discord + box «gioco in regalo» (build.py: DISCORD, premium_html) */
 :root{--dc:#5865f2}
@@ -527,8 +521,6 @@ body:before{display:none}
 .tgs .pf{flex:none;margin-left:auto;color:#999}
 .tgs .web{color:#999;margin-left:auto;flex:none}
 .cell.is-soon .cv img{filter:saturate(.8)}
-.cell .evo{top:8px;left:8px;right:auto;font-size:12px;padding:4px 8px;border-width:2px;border-radius:10px;transform:rotate(-6deg);animation:none}
-.cell .evo:after{display:none}
 .cv.art{display:grid;place-items:center;background:var(--bga,#fff)}
 .cv.art svg{width:72%;height:auto;max-height:84%}
 .cv.door{display:grid;place-items:center;background:linear-gradient(135deg,var(--bgd),color-mix(in srgb,var(--bgd) 68%,#000))}
@@ -620,8 +612,6 @@ footer .wrap{max-width:1500px;padding:0 22px}
 .info dt{color:#777}
 .info dd{margin:0;font-weight:700}
 .info dd a{color:var(--ic)}
-.info .evo{top:-8px;right:-14px;font-size:12px;padding:4px 8px;border-width:2px;border-radius:10px}
-.info .evo:after{display:none}
 .gp-more{margin-top:14px;padding-bottom:10px}
 @media (max-width:900px){.gp-wrap{grid-template-columns:1fr;padding:16px 12px 4px}
 .gp-side{position:static}
@@ -632,20 +622,18 @@ footer .wrap{max-width:1500px;padding:0 22px}
 .gp-media.dark .vid.land video{max-height:none;width:100%}
 .info{position:relative}
 .info .ic.big{position:static}
-.info .evo{top:-12px;right:14px;left:auto}
 .side-l h4:first-child{margin-top:26px}
 .bn-t{font-size:clamp(40px,5vw,72px)}
-.info .ic.big .evo{top:-12px;right:14px;left:auto;font-size:12px;padding:4px 8px}
 /* telefono: campo di ricerca più largo (Discord resta nel piè di pagina e nel menu laterale) */
 @media (max-width:640px){.top-in{gap:8px;padding:6px 8px}.nav-l{gap:6px}.tn{margin-left:0;gap:0}.tn a.dc-nav{display:none}.tn a.lang{margin-left:0;padding:6px 9px}.srch{flex:1 1 0;min-width:0;max-width:none}.srch input{font-size:16px;padding:0 34px 0 10px}.srch .si{right:9px}}
 /* telefono (18/12/2026): due colonne di giochi come su itch.io, scheda con le informazioni subito dopo il pulsante, tocchi più comodi */
 @media (max-width:640px){
 .cells{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.cells.wide3{grid-template-columns:1fr}
 .ct h3{font-size:14px}.ct .d{-webkit-line-clamp:2;font-size:12.5px}.tgs{font-size:11.5px}
-.pr{font-size:11px;padding:3px 7px}.cell .evo{font-size:10px;top:5px;left:5px;padding:3px 6px}
+.pr{font-size:11px;padding:3px 7px}
 footer .fr a{display:inline-block;padding:6px 0}.btn-o{padding:8px 12px}
 .sh2 h2{font-size:20px}.gp-media.dark .vid video{max-height:min(520px,60vh)}}
-@media (max-width:900px){.gp-wrap{display:flex;flex-direction:column;gap:0}.gp-main{display:contents}
+@media (max-width:900px){.gp-wrap{display:flex;flex-direction:column;align-items:stretch;gap:0}.gp-main{display:contents}
 .gp-wrap>*,.gp-main>*{min-width:0;max-width:100%}.gp-main>.panel{overflow:hidden}
 .gp-head{order:1}.gp-media{order:2}.gp-main>.buy{order:3}.gp-side{order:4;margin-bottom:16px}.gp-main>.panel:not(.buy){order:5}.gp-wrap.one{display:block}}
 /* icona disegnata della scheda Slitherlink in /play/ (19/12/2026), al posto dell'immagine di un prodotto */
