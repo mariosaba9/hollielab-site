@@ -640,3 +640,13 @@ footer .fr a{display:inline-block;padding:6px 0}.btn-o{padding:8px 12px}
 .card .ic svg.sl-ic{width:80px;height:80px;border-radius:12px;display:block;background:#e6f6f0;box-shadow:0 0 0 1px rgba(18,18,40,.06)}
 .card .ic svg.sp-ic{width:80px;height:80px;border-radius:12px;display:block;background:#fde8ef;box-shadow:0 0 0 1px rgba(18,18,40,.06)}
 .card .ic svg.ap-ic{width:80px;height:80px;border-radius:12px;display:block;background:#e6f2ea;box-shadow:0 0 0 1px rgba(18,18,40,.06)}
+/* striscia «Come riscattare un gioco gratis» in home (27/12/2026) */
+.rdband{display:flex;align-items:center;gap:16px;margin-top:16px;padding:16px 20px;border:2px solid #16161d;border-radius:3px;background:#c8ff00;color:#16161d}
+.rdband-i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#16161d;color:#c8ff00}
+.rdband-i svg{width:24px;height:24px}
+.rdband-t{flex:1;min-width:0;font-size:15px;line-height:1.4}
+.rdband-t b{display:block;font:900 20px/1.2 var(--fd)}
+.rdband-go{flex:none;font:900 15px/1.2 var(--fd);text-decoration:underline}
+.rdband:hover{background:#16161d;color:#c8ff00}
+.rdband:hover .rdband-i{background:#c8ff00;color:#16161d}
+@media (max-width:640px){.rdband{flex-wrap:wrap;gap:8px 12px;padding:14px}.rdband-t{flex:1 1 calc(100% - 60px)}.rdband-t b{font-size:18px}.rdband-go{margin-left:56px}}
