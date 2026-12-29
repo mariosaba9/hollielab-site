@@ -16,6 +16,7 @@
 <link rel="icon" href="../../favicon.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/style.css">
+<link rel="preload" as="image" href="../../img/shots/roulette-lab_it_1.webp" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Roulette Lab: European Casino","description":"Un simulatore di roulette europea per chi ama studiare il gioco. Solo fiches finte, niente soldi veri. 18+.","url":"https://unico-game.com/it/roulette-lab/","inLanguage":"it"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://unico-game.com/it/"},{"@type":"ListItem","position":2,"name":"Roulette Lab: European Casino","item":"https://unico-game.com/it/roulette-lab/"}]}]}</script>
 <style>
 .hlp{width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);margin:auto;padding:0;border:0;border-radius:16px;background:#fff;color:#222;text-align:center;overflow:auto;box-shadow:0 0 0 5px #c8ff00,0 30px 90px rgba(0,0,0,.6)}
@@ -82,7 +83,7 @@ footer{padding-bottom:92px}
 <main class="gp" style="--c:#1f8a5b">
 <div class="gp-wrap"><div class="gp-main">
 <div class="gp-head"><h1>Roulette Lab: European Casino</h1><p class="gp-tag">Zero singolo, fiches finte, metodi da studiare.</p></div>
-<div class="gp-media dark"><div class="vid land"><video src="../../videos/roulette-lab.mp4" controls playsinline loop muted preload="metadata"></video></div></div>
+<div class="gp-media dark"><div class="vid land"><video src="../../videos/roulette-lab.mp4" poster="../../img/shots/roulette-lab_it_1.webp" controls playsinline loop muted preload="metadata"></video></div></div>
 <div class="panel buy"><div class="cta"><span class="btn disabled">Coming Soon</span></div></div>
 <div class="panel about"><h2>Informazioni sul gioco</h2><p class="hype">La pallina gira, il metodo illumina cinque numeri sul tappeto e tu decidi se fidarti. Poi le statistiche raccontano com&#x27;è andata davvero.</p><p>25 tavoli costruiti con oltre un milione di giri registrati da roulette live, oppure il generatore di numeri casuali. Con il ritmo live hai 15 secondi per piazzare le fiches, poi il croupier chiude le puntate.</p><p>Tre metodi di puntata sono gratuiti: ognuno mostra sul tappeto i numeri che coprirebbe al giro successivo, e le statistiche dicono come si è comportato nel tempo.</p><p>Gioco d&#x27;azzardo simulato per un pubblico adulto: non si vincono soldi né premi. Nessun metodo garantisce di vincere, e i risultati nel gioco non anticipano quelli con soldi veri. Gratuito con pubblicità e acquisti facoltativi.</p></div>
 <div class="panel"><h2>Dentro il gioco</h2><div class="reel wide land"><img src="../../img/shots/roulette-lab_it_1.webp" alt="Roulette Lab: European Casino" loading="lazy"><img src="../../img/shots/roulette-lab_it_2.webp" alt="Roulette Lab: European Casino" loading="lazy"><img src="../../img/shots/roulette-lab_it_3.webp" alt="Roulette Lab: European Casino" loading="lazy"><img src="../../img/shots/roulette-lab_it_4.webp" alt="Roulette Lab: European Casino" loading="lazy"><img src="../../img/shots/roulette-lab_it_5.webp" alt="Roulette Lab: European Casino" loading="lazy"></div></div>
@@ -137,7 +138,7 @@ if(!d||!d.showModal)return;
 function seen(){try{return !!sessionStorage.getItem(K)}catch(e){return !HOME}}
 function mark(){try{sessionStorage.setItem(K,"1")}catch(e){}}
 function claimed(){try{var s=JSON.parse(localStorage.getItem("hl_gift_v1")||"null");return !!s&&Date.now()-s.ts<30*864e5}catch(e){return false}}
-function open(){if(done||off)return;done=true;mark();document.documentElement.classList.add("hlp-open");d.showModal();$("hlpH").focus()}
+function open(){if(done||off)return;done=true;mark();try{sessionStorage.setItem("hl_box","regalo")}catch(e){}document.documentElement.classList.add("hlp-open");d.showModal();$("hlpH").focus()}
 function close(){d.close()}
 d.addEventListener("close",function(){document.documentElement.classList.remove("hlp-open")});
 d.addEventListener("click",function(e){if(e.target===d)close()});
@@ -153,9 +154,13 @@ function render(s){
   c.textContent=(n===1?M.one:M.left).replace("{n}",n).replace("{max}",s.max);
   $("hlpP").textContent=(n===1?M.pillOne:M.pill).replace("{n}",n);
 }
-var here=ref.indexOf(location.origin+"/")===0;
+var here=ref.indexOf(location.origin+"/")===0,box=null;
+/* 29/12/2026 (utente): chi arriva da un motore di ricerca vede solo il bottone, per tutta la visita */
+if(!/^https?:\/\/play\.google\./i.test(ref)&&/^(https?:\/\/([a-z0-9-]+\.)*(google|bing|duckduckgo|yahoo|ecosia|yandex|baidu|qwant|startpage)\.[a-z.]+(:\d+)?(\/|$)|https?:\/\/search\.brave\.com|android-app:\/\/com\.google\.)/i.test(ref))mark();
+/* un solo riquadro per visita: avviso della lingua, regalo o invito a restare */
+try{box=sessionStorage.getItem("hl_box")}catch(e){}
 if(here&&/\/(gift|tt|x)\/([?#]|$)/.test(ref))mark();
-var auto=!seen()&&!claimed()&&(HOME||here);
+var auto=!seen()&&!box&&!claimed()&&(HOME||here);
 if(auto)setTimeout(open,1200);
 fetch("https://hollielab-regalo.hollielab-regalo.workers.dev/status").then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){}).then(function(){if(auto)open()});
 })();
@@ -175,7 +180,7 @@ if(!box)return;
 function $(i){return document.getElementById(i)}
 function mark(){done=true;try{sessionStorage.setItem(K,"1")}catch(e){}}
 /* senza sessionStorage non si può garantire «una volta sola»: meglio non mostrarlo */
-try{sessionStorage.setItem("hl_t","1");sessionStorage.removeItem("hl_t");if(sessionStorage.getItem(K))return}catch(e){return}
+try{sessionStorage.setItem("hl_t","1");sessionStorage.removeItem("hl_t");if(sessionStorage.getItem(K)||sessionStorage.getItem("hl_box"))return}catch(e){return}
 var ref=document.referrer,GO=/\/(play|gift|tt|x)\/([^?#]*)([?#]|$)/;
 if(ref.indexOf(location.origin+"/")===0&&GO.test(ref)){mark();return}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");
@@ -184,6 +189,7 @@ if(hlp)hlp.addEventListener("close",function(){promoEnd=Date.now()});
 function claimed(){try{var s=JSON.parse(localStorage.getItem("hl_gift_v1")||"null");return !!s&&Date.now()-s.ts<30*864e5}catch(e){return false}}
 function show(min,again){
   if(done||document.hidden||Date.now()-t0<min||(hlp&&hlp.open)||Date.now()-promoEnd<4000)return;
+  try{if(sessionStorage.getItem("hl_box")){done=true;return}sessionStorage.setItem("hl_box","invito")}catch(e){}   /* un solo riquadro per visita (29/12/2026) */
   mark();
   if(again)$("stayH").textContent=box.getAttribute("data-again");
   if($("stayGift")&&(claimed()||window.hlGiftLeft===0))$("stayGift").hidden=true;

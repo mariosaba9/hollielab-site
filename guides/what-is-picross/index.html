@@ -64,9 +64,7 @@ footer{padding-bottom:92px}
 <section class="ng-s"><div class="wrap">
 <p class="eyebrow">Beginner&#x27;s guide</p>
 <h1 class="sec">What is Picross? Play online and learn the rules</h1>
-<p class="lead gd-lead">Picross is a logic puzzle on a grid: the numbers next to every row and column tell you which squares to fill, and when they are all right a picture appears. No guessing needed: a well-made puzzle can be solved with logic alone.</p>
-<h2 class="ng-h">Try it now: play a 5×5 grid</h2>
-<p class="muted ng-intro">Fill the squares by following the numbers: when every row and column matches, a flower appears.</p>
+<p class="muted ng-intro" style="margin-bottom:14px">Fill the squares by following the numbers to reveal a flower.</p>
 <div id="ng" class="ng" data-start="w">
 <div class="ng-head"><div><h2 id="ng-title">Daily challenge</h2><p id="ng-sub" class="muted"></p></div>
 <div class="ng-meta"><span id="ng-streak"></span><span id="ng-time" class="ng-time" aria-label="Time">0:00</span></div></div>
@@ -83,6 +81,7 @@ footer{padding-bottom:92px}
 <div id="ng-archive" hidden></div>
 <div id="ng-warm" class="ng-list" style="justify-content:center;margin:16px 0"></div>
 <p class="center" style="margin:0 0 26px"><a class="btn primary" href="../../play/nonogram/">Play today&#x27;s puzzle →</a></p>
+<p class="lead gd-lead">Picross is a logic puzzle on a grid: the numbers next to every row and column tell you which squares to fill, and when they are all right a picture appears. No guessing needed: a well-made puzzle can be solved with logic alone.</p>
 <p class="muted gd-note">“Picross” is the name of Nintendo&#x27;s puzzle video-game series; the puzzle itself is more widely called a nonogram (also hanjie, griddlers, paint by numbers or, in Italian, crucipixel). This guide uses the names as synonyms. Hollie Lab is not affiliated with Nintendo.</p>
 </div></section>
 <section id="regole"><div class="wrap"><h2 class="sec">The rules in four lines</h2><ol class="tt-list"><li>Each number is a run of consecutive filled squares in that row or column. “3” means three filled squares in a row.</li><li>If there are several numbers (“3 1”), the runs appear in that order, left to right or top to bottom.</li><li>There is always at least one empty square between two runs.</li><li>Squares that belong to no run stay empty. When every row and column matches, the picture is complete.</li></ol></div></section>
@@ -119,7 +118,7 @@ if(!d||!d.showModal)return;
 function seen(){try{return !!sessionStorage.getItem(K)}catch(e){return !HOME}}
 function mark(){try{sessionStorage.setItem(K,"1")}catch(e){}}
 function claimed(){try{var s=JSON.parse(localStorage.getItem("hl_gift_v1")||"null");return !!s&&Date.now()-s.ts<30*864e5}catch(e){return false}}
-function open(){if(done||off)return;done=true;mark();document.documentElement.classList.add("hlp-open");d.showModal();$("hlpH").focus()}
+function open(){if(done||off)return;done=true;mark();try{sessionStorage.setItem("hl_box","regalo")}catch(e){}document.documentElement.classList.add("hlp-open");d.showModal();$("hlpH").focus()}
 function close(){d.close()}
 d.addEventListener("close",function(){document.documentElement.classList.remove("hlp-open")});
 d.addEventListener("click",function(e){if(e.target===d)close()});
@@ -135,9 +134,13 @@ function render(s){
   c.textContent=(n===1?M.one:M.left).replace("{n}",n).replace("{max}",s.max);
   $("hlpP").textContent=(n===1?M.pillOne:M.pill).replace("{n}",n);
 }
-var here=ref.indexOf(location.origin+"/")===0;
+var here=ref.indexOf(location.origin+"/")===0,box=null;
+/* 29/12/2026 (utente): chi arriva da un motore di ricerca vede solo il bottone, per tutta la visita */
+if(!/^https?:\/\/play\.google\./i.test(ref)&&/^(https?:\/\/([a-z0-9-]+\.)*(google|bing|duckduckgo|yahoo|ecosia|yandex|baidu|qwant|startpage)\.[a-z.]+(:\d+)?(\/|$)|https?:\/\/search\.brave\.com|android-app:\/\/com\.google\.)/i.test(ref))mark();
+/* un solo riquadro per visita: avviso della lingua, regalo o invito a restare */
+try{box=sessionStorage.getItem("hl_box")}catch(e){}
 if(here&&/\/(gift|tt|x)\/([?#]|$)/.test(ref))mark();
-var auto=!seen()&&!claimed()&&(HOME||here);
+var auto=!seen()&&!box&&!claimed()&&(HOME||here);
 if(auto)setTimeout(open,1200);
 fetch("https://hollielab-regalo.hollielab-regalo.workers.dev/status").then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){}).then(function(){if(auto)open()});
 })();

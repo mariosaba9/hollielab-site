@@ -16,6 +16,7 @@
 <link rel="icon" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="preload" as="image" href="../img/unico_en_1.webp" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","name":"Number Challenge: UNICO","description":"Pick the lowest number nobody else picks. One global challenge every day.","url":"https://unico-game.com/unico/","image":"https://unico-game.com/img/unico_icon.png","applicationCategory":"GameApplication","operatingSystem":"Android","inLanguage":"en","downloadUrl":"https://play.google.com/store/apps/details?id=com.emergent.unicoapp.thylqm","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Hollie Lab","url":"https://unico-game.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://unico-game.com/"},{"@type":"ListItem","position":2,"name":"Number Challenge: UNICO","item":"https://unico-game.com/unico/"}]}]}</script>
 <style>
 .hlp{width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);margin:auto;padding:0;border:0;border-radius:16px;background:#fff;color:#222;text-align:center;overflow:auto;box-shadow:0 0 0 5px #c8ff00,0 30px 90px rgba(0,0,0,.6)}
@@ -82,7 +83,7 @@ footer{padding-bottom:92px}
 <main class="gp" style="--c:#c8ff00">
 <div class="gp-wrap"><div class="gp-main">
 <div class="gp-head"><h1>Number Challenge: UNICO</h1><p class="gp-tag">Be the only one.</p></div>
-<div class="gp-media dark"><div class="vid"><video src="../videos/unico.mp4" controls playsinline loop muted preload="metadata"></video></div></div>
+<div class="gp-media dark"><div class="vid"><video src="../videos/unico.mp4" poster="../img/unico_en_1.webp" controls playsinline loop muted preload="metadata"></video></div></div>
 <div class="panel buy"><div class="cta"><a class="btn primary big" href="https://play.google.com/store/apps/details?id=com.emergent.unicoapp.thylqm&utm_source=hollielab_site&utm_medium=web" rel="noopener">Download free on Google Play</a></div></div>
 <div class="panel about"><h2>About this game</h2><p class="hype">Everyone is aiming for the lowest number. But if too many pick it, nobody wins. How far do you trust the other players?</p><p>Each day you choose a number from 1 to 99,999. The lowest number chosen by exactly one person wins.</p><p>A low number is not enough: if someone else picks the same number, it cannot win. The challenge is to guess what the others will choose and find your balance between a low number and an unexpected one.</p></div>
 <div class="panel" id="news"><h2>Coming soon: AI players</h2><div class="vals"><div class="val"><h3>A round that stays lively</h3><p>When fewer than 30 people play the Global Daily, the round is filled with AI players (computer).</p></div><div class="val"><h3>Their numbers count</h3><p>If an AI is on your number, it is no longer unique. A person usually wins, sometimes the AI does.</p></div><div class="val"><h3>Always declared</h3><p>The result always shows how many AI players there were. Private rooms never have them.</p></div></div></div><div class="panel" id="prova"><h2>Try the rule</h2>
@@ -139,7 +140,7 @@ if(!d||!d.showModal)return;
 function seen(){try{return !!sessionStorage.getItem(K)}catch(e){return !HOME}}
 function mark(){try{sessionStorage.setItem(K,"1")}catch(e){}}
 function claimed(){try{var s=JSON.parse(localStorage.getItem("hl_gift_v1")||"null");return !!s&&Date.now()-s.ts<30*864e5}catch(e){return false}}
-function open(){if(done||off)return;done=true;mark();document.documentElement.classList.add("hlp-open");d.showModal();$("hlpH").focus()}
+function open(){if(done||off)return;done=true;mark();try{sessionStorage.setItem("hl_box","regalo")}catch(e){}document.documentElement.classList.add("hlp-open");d.showModal();$("hlpH").focus()}
 function close(){d.close()}
 d.addEventListener("close",function(){document.documentElement.classList.remove("hlp-open")});
 d.addEventListener("click",function(e){if(e.target===d)close()});
@@ -155,9 +156,13 @@ function render(s){
   c.textContent=(n===1?M.one:M.left).replace("{n}",n).replace("{max}",s.max);
   $("hlpP").textContent=(n===1?M.pillOne:M.pill).replace("{n}",n);
 }
-var here=ref.indexOf(location.origin+"/")===0;
+var here=ref.indexOf(location.origin+"/")===0,box=null;
+/* 29/12/2026 (utente): chi arriva da un motore di ricerca vede solo il bottone, per tutta la visita */
+if(!/^https?:\/\/play\.google\./i.test(ref)&&/^(https?:\/\/([a-z0-9-]+\.)*(google|bing|duckduckgo|yahoo|ecosia|yandex|baidu|qwant|startpage)\.[a-z.]+(:\d+)?(\/|$)|https?:\/\/search\.brave\.com|android-app:\/\/com\.google\.)/i.test(ref))mark();
+/* un solo riquadro per visita: avviso della lingua, regalo o invito a restare */
+try{box=sessionStorage.getItem("hl_box")}catch(e){}
 if(here&&/\/(gift|tt|x)\/([?#]|$)/.test(ref))mark();
-var auto=!seen()&&!claimed()&&(HOME||here);
+var auto=!seen()&&!box&&!claimed()&&(HOME||here);
 if(auto)setTimeout(open,1200);
 fetch("https://hollielab-regalo.hollielab-regalo.workers.dev/status").then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){}).then(function(){if(auto)open()});
 })();
@@ -177,7 +182,7 @@ if(!box)return;
 function $(i){return document.getElementById(i)}
 function mark(){done=true;try{sessionStorage.setItem(K,"1")}catch(e){}}
 /* senza sessionStorage non si può garantire «una volta sola»: meglio non mostrarlo */
-try{sessionStorage.setItem("hl_t","1");sessionStorage.removeItem("hl_t");if(sessionStorage.getItem(K))return}catch(e){return}
+try{sessionStorage.setItem("hl_t","1");sessionStorage.removeItem("hl_t");if(sessionStorage.getItem(K)||sessionStorage.getItem("hl_box"))return}catch(e){return}
 var ref=document.referrer,GO=/\/(play|gift|tt|x)\/([^?#]*)([?#]|$)/;
 if(ref.indexOf(location.origin+"/")===0&&GO.test(ref)){mark();return}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");
@@ -186,6 +191,7 @@ if(hlp)hlp.addEventListener("close",function(){promoEnd=Date.now()});
 function claimed(){try{var s=JSON.parse(localStorage.getItem("hl_gift_v1")||"null");return !!s&&Date.now()-s.ts<30*864e5}catch(e){return false}}
 function show(min,again){
   if(done||document.hidden||Date.now()-t0<min||(hlp&&hlp.open)||Date.now()-promoEnd<4000)return;
+  try{if(sessionStorage.getItem("hl_box")){done=true;return}sessionStorage.setItem("hl_box","invito")}catch(e){}   /* un solo riquadro per visita (29/12/2026) */
   mark();
   if(again)$("stayH").textContent=box.getAttribute("data-again");
   if($("stayGift")&&(claimed()||window.hlGiftLeft===0))$("stayGift").hidden=true;

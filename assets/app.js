@@ -10,7 +10,9 @@ function setPick(v){try{localStorage.setItem('pl_pick',v)}catch(e){}}
 try{pick=localStorage.getItem('pl_pick')}catch(e){}
 if(lb){
   lb.addEventListener('click',function(){setPick(lb.getAttribute('data-to'))});
-  if(doc.lang==='en'&&pick!=='en'&&(navigator.language||'').slice(0,2).toLowerCase()==='it'){
+  var bx=null;try{bx=sessionStorage.getItem('hl_box')}catch(e){}   /* un solo riquadro per visita (29/12/2026) */
+  if(doc.lang==='en'&&pick!=='en'&&(!bx||bx==='lingua')&&(navigator.language||'').slice(0,2).toLowerCase()==='it'){
+    try{sessionStorage.setItem('hl_box','lingua')}catch(e){}
     var bar=document.createElement('div'),go=document.createElement('a'),no=document.createElement('button');
     bar.className='langbar';bar.lang='it';bar.appendChild(document.createTextNode('Questa pagina è disponibile in italiano.'));
     go.href=lb.href+location.search+location.hash;go.textContent='Vai alla versione italiana →';

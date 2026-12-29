@@ -109,7 +109,7 @@ if(!d||!d.showModal)return;
 function seen(){try{return !!sessionStorage.getItem(K)}catch(e){return !HOME}}
 function mark(){try{sessionStorage.setItem(K,"1")}catch(e){}}
 function claimed(){try{var s=JSON.parse(localStorage.getItem("hl_gift_v1")||"null");return !!s&&Date.now()-s.ts<30*864e5}catch(e){return false}}
-function open(){if(done||off)return;done=true;mark();document.documentElement.classList.add("hlp-open");d.showModal();$("hlpH").focus()}
+function open(){if(done||off)return;done=true;mark();try{sessionStorage.setItem("hl_box","regalo")}catch(e){}document.documentElement.classList.add("hlp-open");d.showModal();$("hlpH").focus()}
 function close(){d.close()}
 d.addEventListener("close",function(){document.documentElement.classList.remove("hlp-open")});
 d.addEventListener("click",function(e){if(e.target===d)close()});
@@ -125,9 +125,13 @@ function render(s){
   c.textContent=(n===1?M.one:M.left).replace("{n}",n).replace("{max}",s.max);
   $("hlpP").textContent=(n===1?M.pillOne:M.pill).replace("{n}",n);
 }
-var here=ref.indexOf(location.origin+"/")===0;
+var here=ref.indexOf(location.origin+"/")===0,box=null;
+/* 29/12/2026 (utente): chi arriva da un motore di ricerca vede solo il bottone, per tutta la visita */
+if(!/^https?:\/\/play\.google\./i.test(ref)&&/^(https?:\/\/([a-z0-9-]+\.)*(google|bing|duckduckgo|yahoo|ecosia|yandex|baidu|qwant|startpage)\.[a-z.]+(:\d+)?(\/|$)|https?:\/\/search\.brave\.com|android-app:\/\/com\.google\.)/i.test(ref))mark();
+/* un solo riquadro per visita: avviso della lingua, regalo o invito a restare */
+try{box=sessionStorage.getItem("hl_box")}catch(e){}
 if(here&&/\/(gift|tt|x)\/([?#]|$)/.test(ref))mark();
-var auto=!seen()&&!claimed()&&(HOME||here);
+var auto=!seen()&&!box&&!claimed()&&(HOME||here);
 if(auto)setTimeout(open,1200);
 fetch("https://hollielab-regalo.hollielab-regalo.workers.dev/status").then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){}).then(function(){if(auto)open()});
 })();
