@@ -215,7 +215,9 @@ var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(funct
 addEventListener('pagehide',function(){if(cur&&!cur.done)keep()});
 
 /* avvio: #d12 = sfida numero 13, #w0 = primo riscaldamento, altrimenti la sfida di oggi */
+/* data-start="w" (guida Picross): si parte dal riscaldamento */
 var m=/^#([dw])(\d+)$/.exec(location.hash),kind='d',ref=today;
+if(root.getAttribute('data-start')==='w'){kind='w';ref=0}
 if(m){var v=+m[2];if(m[1]==='w'&&v<D.warm.length){kind='w';ref=v}else if(m[1]==='d'&&v<=today&&v>=today-ARCHIVE&&v>=0)ref=v}
 setMode(1);open(kind,ref);root.classList.add('ready');
 })();
