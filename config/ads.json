@@ -11,6 +11,11 @@
       "ads_every_wins": 2,
       "ads_min_gap_s": 60
     },
+    "com.pucalabs.purlo": {
+      "ads_first_win": 6,
+      "ads_every_wins": 3,
+      "ads_min_gap_s": 60
+    },
     "com.pucalabs.splishmix": {
       "ads_first_win": 4,
       "ads_every_wins": 3,
