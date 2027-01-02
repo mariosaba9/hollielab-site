@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mines gratis online: trova le gemme, evita le mine · Hollie Lab</title>
+<meta name="description" content="Gioca a Mines gratis nel browser, con monete finte e senza registrazione: 25 caselle, da 1 a 24 mine, livelli, record e tre missioni nuove ogni giorno.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Mines gratis online: trova le gemme, evita le mine · Hollie Lab"><meta property="og:description" content="Gioca a Mines gratis nel browser, con monete finte e senza registrazione: 25 caselle, da 1 a 24 mine, livelli, record e tre missioni nuove ogni giorno.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://unico-game.com/it/play/mines/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://unico-game.com/img/og/hollie-lab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://unico-game.com/it/play/mines/">
+<link rel="alternate" hreflang="en" href="https://unico-game.com/play/mines/">
+<link rel="alternate" hreflang="it" href="https://unico-game.com/it/play/mines/">
+<link rel="alternate" hreflang="x-default" href="https://unico-game.com/play/mines/">
+<link rel="icon" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/mines.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Si gioca con soldi veri?", "acceptedAnswer": {"@type": "Answer", "text": "No. Le monete sono finte: non si comprano e non si convertono in denaro o premi. È un gioco d'azzardo simulato per un pubblico adulto, e vincere qui non vuol dire che si vincerebbe con soldi veri."}}, {"@type": "Question", "name": "Le mine sono davvero casuali?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Le mine si estraggono a caso all'inizio di ogni partita e non si spostano mentre giochi. Le partite passate non cambiano quelle dopo."}}, {"@type": "Question", "name": "Come si calcola il moltiplicatore?", "acceptedAnswer": {"@type": "Answer", "text": "Dalla probabilità di trovare tutte quelle gemme di fila, meno l'1%. Con 3 mine la prima gemma vale circa 1,13×, la seconda 1,29×, la terza 1,48×. Nel lungo periodo si perde un po': nessuna strategia lo cambia."}}, {"@type": "Question", "name": "Che cosa succede se finisco le monete?", "acceptedAnswer": {"@type": "Answer", "text": "Le ricarichi gratis con un tocco, tutte le volte che vuoi."}}, {"@type": "Question", "name": "Serve registrarsi?", "acceptedAnswer": {"@type": "Answer", "text": "No. Saldo, livelli e record restano salvati su questo dispositivo, nel tuo browser."}}]}</script>
+<style>
+.hlp{width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);margin:auto;padding:0;border:0;border-radius:16px;background:#fff;color:#222;text-align:center;overflow:auto;box-shadow:0 0 0 5px #c8ff00,0 30px 90px rgba(0,0,0,.6)}
+.hlp:not([open]){display:none}
+.hlp::backdrop{background:rgba(10,10,20,.82)}
+.hlp[open]{animation:hlpin .28s cubic-bezier(.2,1.3,.5,1)}
+@keyframes hlpin{from{opacity:0;transform:translateY(24px) scale(.94)}}
+.hlp-top{background:#16161d;color:#fff;padding:26px 24px 22px}
+.hlp-ey{margin:0 40px 14px;font:900 14px/1.2 var(--fd);letter-spacing:.12em;text-transform:uppercase;color:#c8ff00}
+.hlp-g3{display:flex;justify-content:center;gap:16px}
+.hlp-g3 svg{width:88px;height:88px;color:#c8ff00}
+.hlp-g3 svg:nth-child(2){color:#35e0ff}
+.hlp-g3 svg:nth-child(3){color:#ff5c7c}
+.hlp-g3 svg.off{color:#5a5a68;opacity:.55}
+.hlp-n{display:inline-block;margin:16px 0 0;padding:7px 18px;border-radius:999px;background:#c8ff00;color:#16161d;font:900 18px/1.25 var(--fd)}
+.hlp-b{padding:24px 28px 22px}
+.hlp h2{margin:0;font:900 36px/1.08 var(--fd);letter-spacing:-.02em;color:#16161d;outline:0}
+.hlp h2 em{font-style:normal;color:var(--ic)}
+.hlp-t{margin:12px 0 0;font:700 19px/1.4 var(--fd);color:#222}
+.hlp-s{margin:20px 0 0;font-size:14px;line-height:1.5;color:#595959}
+.hlp-go{display:block;margin:20px 0 0;padding:18px 20px;border-radius:10px;background:var(--ic);color:#fff;font:900 21px/1.2 var(--fd);box-shadow:0 5px 0 var(--ic2)}
+.hlp-go:hover{background:var(--ic2)}
+.hlp-no{margin:14px 0 0;padding:10px 16px;min-height:44px;border:0;background:none;color:#595959;font:700 15px var(--fd);text-decoration:underline;cursor:pointer}
+.hlp-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:400 28px/1 var(--fd);cursor:pointer}
+.hlp-x:hover{background:rgba(255,255,255,.32)}
+.hlp-open{overflow:hidden;scrollbar-gutter:stable}
+.hlp-pill{position:fixed;z-index:25;right:20px;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;padding:12px 20px 12px 14px;border:2px solid #16161d;border-radius:999px;background:#c8ff00;color:#16161d;font:900 17px/1.2 var(--fd);box-shadow:0 8px 26px rgba(0,0,0,.35)}
+.hlp-pill:hover{background:#16161d;color:#c8ff00}
+.hlp-pill svg{width:30px;height:30px;flex:none}
+footer{padding-bottom:92px}
+@media (max-width:640px){.hlp-top{padding:20px 16px 18px}.hlp-g3{gap:12px}.hlp-g3 svg{width:70px;height:70px}.hlp-b{padding:20px 18px 14px}.hlp h2{font-size:29px}.hlp-t{font-size:17px}.hlp-go{font-size:19px;padding:16px 12px}
+.hlp-pill{right:auto;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);bottom:calc(12px + env(safe-area-inset-bottom));font-size:16px;padding:9px 18px 9px 12px}}
+@media (max-width:900px){.hlp-pill.fermo{position:static;transform:none;width:max-content;margin:28px auto 0}.hlp-pill.fermo+footer{padding-bottom:30px}}
+@media (max-height:560px){.hlp-g3 svg{width:46px;height:46px}.hlp-top{padding:14px 16px}.hlp-ey{margin-bottom:8px}}
+@media (prefers-reduced-motion:reduce){.hlp[open]{animation:none}}
+</style>
+</head><body>
+<header class="top"><div class="top-in"><div class="nav-l"><a class="goback" id="goback" href="../" aria-label="Indietro / Back" title="Indietro / Back"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="logo" href="../../" aria-label="Hollie Lab"><img src="../../../img/hollielab_logo.webp" width="34" height="34" alt="" style="display:block;border-radius:9px"><b>Hollie Lab</b></a></div>
+<form class="srch" action="../../" method="get" role="search"><input type="search" id="q" name="q" placeholder="Cerca giochi, strumenti, guide…" data-short="Cerca giochi…" aria-label="Cerca" autocomplete="off" enterkeyhint="search"><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></form>
+<nav class="tn"><a href="../../#giochi">Giochi</a><a class="nav-play" href="../../play/">Gioca online</a><a href="../../strumenti/">Strumenti</a><a href="../../gift/">Regalo del giorno</a>
+<a class="dc-nav" href="https://discord.gg/BsyJnebWuq" rel="noopener" target="_blank" aria-label="Discord"><svg class="dci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5.2l-4.3 3.4A.9.9 0 0 1 8 20.7V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm4 5.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg><span>Discord</span></a>
+<a class="lang" id="lang" href="../../../play/mines/" hreflang="en" lang="en" data-to="en">English</a></nav></div></header>
+
+<main>
+<section class="ng-s"><div class="wrap">
+<p class="eyebrow">Gioca online · gratis · monete finte</p>
+<h1 class="sec">Mines: trova le gemme, evita le mine</h1>
+<div id="mn">
+<div class="mn-win">
+ <div class="mn-bar"><div class="mn-dots" aria-hidden="true"><i></i><i></i><i></i></div><strong>Mines</strong><div><button type="button" id="mn-snd"></button></div></div>
+ <div class="mn-body">
+  <div class="mn-panel">
+   <div class="mn-seg"><button type="button" id="mn-man" data-t="manual"></button><button type="button" id="mn-aut" data-t="auto"></button></div>
+   <div><div class="mn-lab"><label for="mn-bet" data-t="bet"></label><span id="mn-won"></span></div>
+    <div class="mn-field"><input id="mn-bet" inputmode="decimal" autocomplete="off"><button type="button" id="mn-half" data-a="halfA">½</button><button type="button" id="mn-dbl" data-a="dblA">2×</button></div></div>
+   <div><div class="mn-lab"><label for="mn-mines" data-t="mines"></label></div><div class="mn-field"><select id="mn-mines"></select></div></div>
+   <div id="mn-roundsBox" hidden><div class="mn-lab"><label for="mn-rounds" data-t="rounds"></label></div><div class="mn-field"><select id="mn-rounds"><option>10</option><option>25</option><option>50</option></select></div></div>
+   <button type="button" class="mn-main" id="mn-go"></button>
+   <button type="button" class="mn-sec" id="mn-rnd" data-t="random"></button>
+   <p class="mn-hint" id="mn-hint"></p>
+  </div>
+  <div class="mn-mid"><div class="mn-grid" id="mn-grid"></div><div class="mn-pop" id="mn-pop" role="status" hidden></div></div>
+  <div class="mn-side">
+   <div><small data-t="mult"></small><div class="mn-big" id="mn-mul"></div><div class="mn-next" id="mn-next"></div></div>
+   <div><small data-t="balance"></small><div class="mn-bal"><i class="mn-coin"></i><span id="mn-bal"></span></div></div>
+   <div class="mn-hist" id="mn-hist"></div>
+  </div>
+ </div>
+</div>
+<div class="mn-more">
+ <div class="mn-card"><h2><b id="mn-lvl"></b><span id="mn-xp"></span></h2><div class="mn-pb"><i id="mn-xpb"></i></div><div class="mn-skins" id="mn-skins"></div></div>
+ <div class="mn-card"><h2><b data-t="missions"></b><span id="mn-reset"></span></h2><ul class="mn-mis" id="mn-mis"></ul></div>
+ <div class="mn-card"><h2><b data-t="records"></b></h2><dl class="mn-rec" id="mn-rec"></dl></div>
+</div>
+<p class="mn-foot" data-t="foot"></p>
+<div class="mn-toast" id="mn-toast" role="status" hidden></div>
+</div>
+<noscript><p class="center">Per giocare serve JavaScript attivo nel browser.</p></noscript>
+</div></section>
+
+<section id="regole"><div class="wrap"><h2 class="sec">Come si gioca a Mines</h2>
+<div class="vals"><div class="val reveal"><i>01</i><h3>Scegli puntata e mine</h3><p>Decidi quante monete finte puntare e quante mine nascondere tra le 25 caselle, da 1 a 24. Più mine ci sono, più in fretta sale il moltiplicatore.</p></div><div class="val reveal"><i>02</i><h3>Scopri le gemme</h3><p>Tocca una casella alla volta. Ogni gemma alza il moltiplicatore, e vedi sempre quanto varrebbe la prossima.</p></div><div class="val reveal"><i>03</i><h3>Incassa quando vuoi</h3><p>Dopo la prima gemma puoi incassare: ricevi la puntata moltiplicata. Se trovi una mina, la puntata è persa.</p></div><div class="val reveal"><i>04</i><h3>Prova la modalità Auto</h3><p>Scegli le caselle da scoprire a ogni partita e quante partite giocare. In Auto non valgono missioni, livelli e record.</p></div></div></div></section>
+
+<section id="domande"><div class="wrap"><h2 class="sec">Domande frequenti</h2>
+<div class="vals"><div class="val reveal"><h3>Si gioca con soldi veri?</h3><p>No. Le monete sono finte: non si comprano e non si convertono in denaro o premi. È un gioco d&#x27;azzardo simulato per un pubblico adulto, e vincere qui non vuol dire che si vincerebbe con soldi veri.</p></div><div class="val reveal"><h3>Le mine sono davvero casuali?</h3><p>Sì. Le mine si estraggono a caso all&#x27;inizio di ogni partita e non si spostano mentre giochi. Le partite passate non cambiano quelle dopo.</p></div><div class="val reveal"><h3>Come si calcola il moltiplicatore?</h3><p>Dalla probabilità di trovare tutte quelle gemme di fila, meno l&#x27;1%. Con 3 mine la prima gemma vale circa 1,13×, la seconda 1,29×, la terza 1,48×. Nel lungo periodo si perde un po&#x27;: nessuna strategia lo cambia.</p></div><div class="val reveal"><h3>Che cosa succede se finisco le monete?</h3><p>Le ricarichi gratis con un tocco, tutte le volte che vuoi.</p></div><div class="val reveal"><h3>Serve registrarsi?</h3><p>No. Saldo, livelli e record restano salvati su questo dispositivo, nel tuo browser.</p></div></div></div></section>
+<section id="altri-giochi"><div class="wrap center"><h2 class="sec">Altri giochi gratis del giorno</h2>
+<p class="muted">Ogni giorno un gioco nuovo per ciascuno, gratis nel browser: niente download, niente registrazione.</p>
+<div class="cta mid"><a class="btn" href="../tents-and-trees/">Tende e alberi</a><a class="btn" href="../binairo/">Binairo</a><a class="btn" href="../slitherlink/">Slitherlink</a><a class="btn" href="../sliding-puzzle/">Sliding puzzle</a><a class="btn" href="../arrow-puzzle/">Arrow puzzle</a><a class="btn" href="../nonogram/">Crucipixel</a><a class="btn primary" href="../">Tutti i giochi del giorno</a></div></div></section>
+</main>
+<script src="../../../assets/mines.js"></script>
+<a class="hlp-pill fermo" id="hlpPill" href="../../gift/"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M6 15h36v9H6zM9 26h30v17H9z"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" d="M24 14C17 14 12 11 14 7s8-2 10 7c2-9 8-11 10-7s-3 7-10 7Z"/><path fill="#16161d" d="M21.5 15h5v9h-5zM21.5 26h5v17h-5z"/></svg><span id="hlpP">Ogni giorno 3 Premium gratis</span></a>
+<footer><div class="wrap"><div><strong>HOLLIE LAB</strong><p>Piccolo studio indipendente di giochi per Android.</p></div>
+<div class="fr"><a href="mailto:giupuc75@gmail.com">giupuc75@gmail.com</a><a href="../../#giochi">Tutti i giochi</a><a href="../../play/">Gioca online</a><a href="../../strumenti/">Strumenti</a><a class="fdc" href="https://discord.gg/BsyJnebWuq" rel="noopener" target="_blank"><svg class="dci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5.2l-4.3 3.4A.9.9 0 0 1 8 20.7V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm4 5.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg>Community su Discord</a><a href="../../how-to-redeem/">Come riscattare un gioco gratis</a><a href="../../privacy/">Privacy</a><p class="muted">© 2026 Hollie Lab</p></div></div></footer>
+<script src="../../../assets/app.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4b64a333c482404bbeefd62850bbcda6"}'></script><dialog class="hlp" id="hlp" role="dialog" aria-modal="true" aria-labelledby="hlpH" aria-describedby="hlpT">
+<div class="hlp-top"><p class="hlp-ey">Regalo del giorno</p>
+<div class="hlp-g3"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M6 15h36v9H6zM9 26h30v17H9z"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" d="M24 14C17 14 12 11 14 7s8-2 10 7c2-9 8-11 10-7s-3 7-10 7Z"/><path fill="#16161d" d="M21.5 15h5v9h-5zM21.5 26h5v17h-5z"/></svg><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M6 15h36v9H6zM9 26h30v17H9z"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" d="M24 14C17 14 12 11 14 7s8-2 10 7c2-9 8-11 10-7s-3 7-10 7Z"/><path fill="#16161d" d="M21.5 15h5v9h-5zM21.5 26h5v17h-5z"/></svg><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M6 15h36v9H6zM9 26h30v17H9z"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" d="M24 14C17 14 12 11 14 7s8-2 10 7c2-9 8-11 10-7s-3 7-10 7Z"/><path fill="#16161d" d="M21.5 15h5v9h-5zM21.5 26h5v17h-5z"/></svg></div><p class="hlp-n" id="hlpN" hidden></p></div>
+<div class="hlp-b"><h2 id="hlpH" tabindex="-1">Ogni giorno 3 giochi Premium <em>GRATIS</em></h2>
+<p class="hlp-t" id="hlpT">I primi 3 che lo chiedono ricevono in regalo il Premium di un gioco a scelta.</p>
+<a class="hlp-go" id="hlpGo" href="../../gift/">Scegli il tuo gioco</a>
+<p class="hlp-s">I giochi sono già gratis: qui regaliamo la versione Premium, completa e senza pubblicità. Un regalo a persona ogni 30 giorni; il giorno cambia a mezzanotte, ora italiana.</p>
+<button class="hlp-no" id="hlpNo" type="button">No grazie, vai al sito</button></div>
+<button class="hlp-x" id="hlpX" type="button" aria-label="Chiudi">×</button>
+</dialog>
+<script>
+(function(){
+var d=document.getElementById("hlp"),pill=document.getElementById("hlpPill"),M={"left": "Oggi ne restano {n} su {max}", "one": "Oggi ne resta {n} su {max}", "pill": "Premium gratis: ne restano {n}", "pillOne": "Premium gratis: ne resta {n}", "gone": "Per oggi finiti: tornano domani", "goneH": "I 3 regali di oggi sono finiti", "goneT": "Domani i primi 3 che lo chiedono ricevono gratis il Premium di un gioco a scelta.", "goneGo": "Guarda i giochi in regalo", "goneP": "Regali finiti: tornano domani"},HOME=false,K="hl_promo_seen",
+    $=function(i){return document.getElementById(i)},ref=document.referrer,off=false,done=false;
+if(!d||!d.showModal)return;
+function seen(){try{return !!sessionStorage.getItem(K)}catch(e){return !HOME}}
+function mark(){try{sessionStorage.setItem(K,"1")}catch(e){}}
+function claimed(){try{var s=JSON.parse(localStorage.getItem("hl_gift_v1")||"null");return !!s&&Date.now()-s.ts<30*864e5}catch(e){return false}}
+function open(){if(done||off)return;done=true;mark();try{sessionStorage.setItem("hl_box","regalo")}catch(e){}document.documentElement.classList.add("hlp-open");d.showModal();$("hlpH").focus()}
+function close(){d.close()}
+d.addEventListener("close",function(){document.documentElement.classList.remove("hlp-open")});
+d.addEventListener("click",function(e){if(e.target===d)close()});
+$("hlpX").addEventListener("click",close);$("hlpNo").addEventListener("click",close);
+function render(s){
+  if(!s||typeof s.left_today!=="number"||!s.games)return;
+  window.hlGiftLeft=s.games.length?s.left_today:0;
+  if(!s.games.length){off=true;pill.hidden=true;if(d.open)close();return}
+  var n=s.left_today,c=$("hlpN");
+  [].forEach.call(d.querySelectorAll(".hlp-g3 svg"),function(g,i){g.classList.toggle("off",i>=n)});
+  c.hidden=false;
+  if(n<1){c.textContent=M.gone;$("hlpH").textContent=M.goneH;$("hlpT").textContent=M.goneT;$("hlpGo").textContent=M.goneGo;$("hlpP").textContent=M.goneP;return}
+  c.textContent=(n===1?M.one:M.left).replace("{n}",n).replace("{max}",s.max);
+  $("hlpP").textContent=(n===1?M.pillOne:M.pill).replace("{n}",n);
+}
+var here=ref.indexOf(location.origin+"/")===0,box=null;
+/* 29/12/2026 (utente): chi arriva da un motore di ricerca vede solo il bottone, per tutta la visita */
+if(!/^https?:\/\/play\.google\./i.test(ref)&&/^(https?:\/\/([a-z0-9-]+\.)*(google|bing|duckduckgo|yahoo|ecosia|yandex|baidu|qwant|startpage)\.[a-z.]+(:\d+)?(\/|$)|https?:\/\/search\.brave\.com|android-app:\/\/com\.google\.)/i.test(ref))mark();
+/* un solo riquadro per visita: avviso della lingua, regalo o invito a restare */
+try{box=sessionStorage.getItem("hl_box")}catch(e){}
+if(here&&/\/(gift|tt|x)\/([?#]|$)/.test(ref))mark();
+var auto=!seen()&&!box&&!claimed()&&(HOME||here);
+if(auto)setTimeout(open,1200);
+fetch("https://hollielab-regalo.hollielab-regalo.workers.dev/status").then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){}).then(function(){if(auto)open()});
+})();
+</script></body></html>
